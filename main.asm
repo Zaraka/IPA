@@ -70,7 +70,6 @@ _quitLoop:
   call printf, quitText
   add esp, 4*1
   
-  
   push dword [hWindow]
   call SDL_DestroyWindow
   add esp, 4*1
