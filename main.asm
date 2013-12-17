@@ -2,7 +2,8 @@ bits 32
 
 ;include libraries
 %include 'lib/SDL.inc'
-  
+%include 'engine/engine.inc'
+
   global main
   
 [SECTION .data]
@@ -13,67 +14,80 @@ bits 32
  ;SDL config
  string renderDriver, "SDL_RENDER_DRIVER"
  string driver, "software"
- string quitText, "Exiting"
+ string quitText, "Exiting", 10
+ 
+objectTry:
+  istruc object
+    at object.positionX, dd 20
+    at object.positionY, dd 30
+    ;at object.funcDraw, dd 0
+    ;at object.funcUpdate, dd 0
+    at object.type, db 1
+  iend
+ 
+screenRect:
+ istruc SDL_Rect
+  at SDL_Rect.x, dw 0
+  at SDL_Rect.y, dw 0
+  at SDL_Rect.w, dw 10
+  at SDL_Rect.h, dw 10
+ iend
+ 
+event:
+  istruc SDL_Event
+    at SDL_Event.type, db 0
+    at SDL_Event.active, db 0
+    at SDL_Event.key, db 0
+    at SDL_Event.motion, db 0
+    at SDL_Event.button, db 0
+    at SDL_Event.jaxis, db 0
+    at SDL_Event.jball, db 0
+    at SDL_Event.jhat, db 0
+    at SDL_Event.jbutton, db 0
+    at SDL_Event.resize, db 0
+    at SDL_Event.expose, db 0
+    at SDL_Event.quit, db 0
+    at SDL_Event.user, db 0
+    at SDL_Event.sysqm, db 0
+  iend
+ 
+ 
 [SECTION .bss]
- hWindow resd 1
- hRenderer resd 1
- hEventBuffer:
-                        .type resd 1
-                        .other resb 256
+ hScreen resd 1 
 [SECTION .text]
 main:
   call printf, log
-  add esp, 4*1 
-  
-  call SDL_SetHintWithPriority, renderDriver, driver, 2
-  add esp, 4*3
-  
+
   call SDL_Init, SDL_INIT_VIDEO
-  add esp, 4*1
   SDL_Error
   
-  call SDL_CreateWindow, windowTitle, 0, 0, 640, 480, 0
-  add esp, 4*6 
-  mov [hWindow], dword eax
-  SDL_Error
+  call SDL_SetVideoMode, 640, 480, 8, 0
+  mov [hScreen], eax
+  SDL_Error_NULL
   
-  call SDL_CreateRenderer, [hWindow], -1, SDL_RENDERER_SOFTWARE
-  add esp, 4*3
-  mov [hRenderer], dword eax
-  SDL_Error
+  call SDL_WM_SetCaption, windowTitle, 0
   
-  call SDL_SetRenderDrawColor, [hRenderer], 255, 0, 0, 255
-  add esp, 4*5
-  SDL_Error
+  call SDL_FillRect, [hScreen], screenRect, 1000
   
+  ;jmp _quitLoop
 _mainLoop:
-  push dword hEventBuffer
-  call SDL_PollEvent
-  add esp,dword 4*1
-  cmp eax,dword 0
-  jle _noEvents
+  call SDL_PollEvent, event
+  cmp eax,byte 0
+  je _noEvents
   
-  cmp dword [hEventBuffer.type], dword SDL_QUIT
+  cmp byte [event], byte SDL_QUIT
   je _quitLoop
   
-  ;call SDL_RenderClear, [hRenderer]
-  ;add esp, dword 4*1
-  ;SDL_Error
-  ;---------------------TODO:DRAWING---------------
-  
-  call SDL_RenderPresent, [hRenderer]
-  add esp, dword 4*1
-  SDL_Error
 _noEvents:
+  mov   DWORD [objectTry + object.funcDraw],  SDL_UpdateRect
+  call [objectTry + object.funcDraw], [hScreen],0,0,0,0
+  
+
   jmp _mainLoop
 _quitLoop:
   call printf, quitText
-  add esp, 4*1
-  
-  push dword [hWindow]
-  call SDL_DestroyWindow
-  add esp, 4*1
   
   call SDL_Quit
   
   ret ;main
+  
