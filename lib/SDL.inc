@@ -3,6 +3,7 @@
 ;general library
 %include 'lib/general.inc'
 
+;SDL headers
 %include 'lib/SDL_event.inc'
 %include 'lib/SDL_video.inc'
 %include 'lib/SDL_error.inc'
@@ -19,6 +20,7 @@
   SDL_INIT_GAMECONTROLLER equ 0x00002000 ; controller subsystem
   SDL_INIT_EVENTS  equ 0x00004000 ; events subsystem
   
+;THIS GARBAGE IS SDL2
 ; SDL Window  ------------------------------------------------
 ;  SDL_WINDOW_SHOWN equ 0x00000004
 ;  SDL_WINDOWPOS_CENTERED_MASK equ 0x2FFF0000
@@ -28,10 +30,6 @@
 ;  SDL_RENDERER_ACCELERATED equ 0x00000002
 ;  SDL_RENDERER_PRESENTVSYNC equ 0x00000004
 
-; SDL Video
-  SDL_SWSURFACE equ 0x00000000
-  SDL_HWSURFACE equ 0x00000001
-  SDL_ASYNCBLIT equ 0x00000004
   ;--------------------------FUNCTIONS EXTERNS-------------------------
   
   ;SDL2 functions are not used here!
@@ -44,6 +42,7 @@
   ;extern SDL_RenderClear
   ;extern SDL_RenderPresent
   
+  ;--------------------THIS SHOULD BE MOVED--------------------------
   
   ;SDL.h
   extern SDL_Init
@@ -132,33 +131,4 @@
     call SDL_ClearError
   %%end:
   %endmacro
-  
-  ;-----------------------VIDEO STRUCTS------------------------------
-  struc SDL_Rect
-    .x: resw 1
-    .y: resw 1
-    .w: resw 1
-    .h: resw 1
-  endstruc
-  
-  struc SDL_Color
-    .r: resb 1
-    .g: resb 1
-    .b: resb 1	
-    .unused: resb 1
-  endstruc
-  
-  struc SDL_Pallete
-    .ncolors: resw 1
-    .colors: resb 4 ; SDL_Color*
-  endstruc
-  
-  struc SDL_PixelFormat
-    .pallete: resb SDL_Pallete_size
-    .BitsPerPixel: resb 1
-    .BytesPerPixel: resb 1
-    .Rloss: resb 1
-    .Gloss: resb 1
-    .Bloss: resb 1
-  endstruc
-  
+ 
