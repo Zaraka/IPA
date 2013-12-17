@@ -4,6 +4,11 @@
 %include 'lib/general.inc'
 
 %include 'lib/SDL_event.inc'
+%include 'lib/SDL_video.inc'
+%include 'lib/SDL_error.inc'
+%include 'lib/SDL_event.inc'
+%include 'lib/SDL_timer.inc'
+%include 'lib/SDL_endian.inc'
 
 ;SDL Init  -----------------------------------------------------
   SDL_INIT_TIMER equ 0x00000001 ; timer subsystem
@@ -47,10 +52,6 @@
   extern SDL_QuitSubSystem
   extern SDL_WasInit
   
-  ;SDL_error.h
-  extern SDL_SetError
-  extern SDL_GetError
-  extern SDL_ClearError
   
   ;SDL_cpuinfo.h
   extern SDL_HasRDTSC
