@@ -23,6 +23,8 @@
 %include 'lib/SDL_event.inc'
 %include 'lib/SDL_timer.inc'
 %include 'lib/SDL_endian.inc'
+%include 'lib/SDL_audio.inc'
+%include 'lib/SDL_cpuinfo.inc'
 
 
 ;SDL Init  -----------------------------------------------------
@@ -78,11 +80,7 @@
   
   ;SDL_version.h
   extern SDL_Linked_Version
-  
-  
-  
-  extern SDL_Delay
-  extern SDL_PollEvent
+ 
  
   
   ;libc functions
