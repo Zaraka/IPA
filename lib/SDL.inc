@@ -67,17 +67,6 @@
   extern SDL_QuitSubSystem
   extern SDL_WasInit
   
-  
-  ;SDL_cpuinfo.h
-  extern SDL_HasRDTSC
-  extern SDL_HasMMX
-  extern SDL_HasMMXExt
-  extern SDL_Has3DNow
-  extern SDL_Has3DNowExt
-  extern SDL_HasSSE
-  extern SDL_HasSSE2
-  extern SDL_HasAltiVec
-  
   ;SDL_version.h
   extern SDL_Linked_Version
  
