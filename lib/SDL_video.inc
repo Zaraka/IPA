@@ -15,6 +15,81 @@
  SDL_RESIZABLE	equ	0x00000010	;< This video mode may be resized 
  SDL_NOFRAME	equ	0x00000020	;< No window caption or edge frame 
 
+ ;Functions
+ 
+ extern SDL_VideoInit
+ extern SDL_VideoQuit
+ 
+ extern SDL_VideoDriverName
+ extern SDL_GetVideoSurface
+ extern SDL_GetVideoInfo
+ extern SDL_VideoModeOK
+ extern SDL_ListModes
+ 
+ extern SDL_SetVideoMode
+ extern SDL_UpdateRects
+ extern SDL_UpdateRect
+ 
+ extern SDL_SetGamma
+ extern SDL_SetGammaRamp
+ extern SDL_GetGammaRamp
+ extern SDL_SetColors
+ 
+ extern SDL_SetPallete
+ extern SDL_MapRGB
+ extern SDL_MapRGBA
+ 
+ extern SDL_GetRGB
+ extern SDL_GetRGBA
+ 
+ extern SDL_CreateRGBSurface
+ extern SDL_CReateRGBSurfaceFrom
+ extern SDL_FreeSurface
+ 
+ extern SDL_LockSurface
+ extern SDL_UnlockSurface
+ 
+ extern SDL_LoadBMP_RW
+ extern SDL_SaveBMP_RW
+ 
+ extern SDL_SetColorKey
+ extern SDL_SetAlpha
+ extern SDL_SetClipRect
+ extern SDL_GetClipRect
+ extern SDL_ConvertSurface
+ 
+ ;theese are more internal functions
+ extern SDL_UpperBlit
+ extern SDL_LowerBlit
+ ;--------------------------
+ 
+ extern SDL_FillRect
+ extern SDL_DisplayFormat
+ extern SDL_DisplayFormatAlpha
+ 
+ extern SDL_CreateYUVOverlay
+ extern SDL_LockYUVOverlay
+ extern SDL_UnlockYUVOverlay
+ extern SDL_DisplayYUVOverlay
+ extern SDL_FreeYUVOverlay
+ 
+ extern SDL_GL_LoadLibrary
+ extern SDL_GL_GetProcAddress
+ extern SDL_GL_SetAttribute
+ extern SDL_GL_GetAttribute
+ extern SDL_GL_SwapBuffers
+ extern SDL_GL_UpdateRects
+ extern SDL_GL_Lock
+ extern SDL_GL_Unlock
+ 
+ extern SDL_WM_SetCaption
+ extern SDL_WM_GetCaption
+ extern SDL_WM_SetIcon
+ extern SDL_WM_IconifyWindow
+ extern SDL_WM_ToggleFullScreen
+ extern SDL_WM_GrabInput
+ extern SDL_SoftStretch
+ 
   ;-----------------------VIDEO STRUCTS------------------------------
   struc SDL_Rect
     .x: resw 1 ;sint16

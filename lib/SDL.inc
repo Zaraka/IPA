@@ -1,4 +1,17 @@
 ;SDL headers file
+;-------------------------------------------NOTES--------------------------------
+;Every inc file should be written like this in 4 parts
+;PARTS:
+;	1. Includes of other libraries
+;	2. Constants declaration
+;	3. Funcs declaration
+;	4. Strutcs (they are too big)
+
+
+; This SDL incs are written by Zaraka (zarakaangel@gmail.com) for VUT FIT
+; They will be released for public. If anyone will ever use this (you should not)
+; and find any bugs, contact me
+
 
 ;general library
 %include 'lib/general.inc'
@@ -10,6 +23,7 @@
 %include 'lib/SDL_event.inc'
 %include 'lib/SDL_timer.inc'
 %include 'lib/SDL_endian.inc'
+
 
 ;SDL Init  -----------------------------------------------------
   SDL_INIT_TIMER equ 0x00000001 ; timer subsystem
@@ -80,7 +94,7 @@
   ;libc functions
   extern printf
   
-  ;some good strings
+  ;some really good strings
   string _newline, 10
   string _color_red, 27, "[0;31m"
   string _color_green, 27, "[0;32m"
