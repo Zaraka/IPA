@@ -84,12 +84,6 @@
   extern SDL_Delay
   extern SDL_PollEvent
  
- 
-  extern SDL_SetVideoMode
-  extern SDL_UpdateRect
-  extern SDL_FillRect
-  
-  extern SDL_WM_SetCaption
   
   ;libc functions
   extern printf

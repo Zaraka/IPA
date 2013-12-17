@@ -25,6 +25,19 @@
        SDL_EVENT_RESERVED6	equ 22	;< Reserved for future use.. */
        SDL_EVENT_RESERVED7	equ 23	;< Reserved for future use.. */
        SDL_USEREVENT		equ 24
+       
+  ;------------------------FUNCTIONS-------------------------------
+  
+  extern SDL_PumpEvents
+  extern SDL_PeepEvents
+  extern SDL_PollEvent
+  extern SDL_WaitEvent
+  extern SDL_PushEvent
+  
+  extern SDL_SetEventFilter
+  extern SDL_GetEventFilter
+  extern SDL_EventState
+  
   ;-----------------------EVENTS STRUCTS------------------------------
   struc SDL_Event
     .type: resb 1
