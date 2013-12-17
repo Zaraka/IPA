@@ -134,4 +134,3 @@
     .type: resb 1
     .msg: resd 1
   endstruc
-
