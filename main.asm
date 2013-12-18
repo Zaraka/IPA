@@ -79,7 +79,7 @@ _mainLoop:
   je _quitLoop
   
 _noEvents:
-  mov   DWORD [objectTry + object.funcDraw],  SDL_UpdateRect
+  mov   DWOSRD [objectTry + object.funcDraw],  SDL_UpdateRect
   call [objectTry + object.funcDraw], [hScreen],0,0,0,0
   
 
