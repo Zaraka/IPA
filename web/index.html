@@ -116,6 +116,9 @@ clean:
                     My jsme se rozhodli pro starší SDL 1.2, protože obsahuje přímou
                     podporu vykreslovací driveru x11.
                 </p>
+                <p>
+                    Homepage projektu <a href="http://www.libsdl.org/">www.libsdl.org</a>.
+                </p>
                 <b>Duležité balíčky:</b>
                 <p>
                     $sudo yum install SDL.i686
@@ -124,7 +127,15 @@ clean:
                     $sudo apt-get SDL.i386
                 </p>
                 <p>
-                    
+                    SDL obsahuje všechny potřebné nástroje na vytvoření herního enginu.
+                    Jeden z cílů projektu bylo vytvořit include soubory, které obsahují
+                    definice struktur, konstant a funkcí celé knihovny. Tyto include soubory
+                    se mohou využít v dalších projektech.
+                </p>
+                <p>
+                    Pozn. Né všechny funkce byly otestované, některé funkce v SDL jsou
+                    řešeny pomocí make, makra které jsme použili my jsme přepsali, ovšem nejsou
+                    kompletní.
                 </p>
                 <a id="engine"></a>
                 <h1>Herní Engine</h1>
@@ -148,14 +159,25 @@ clean:
                     <li>Překreslení obrazovky, všech objektů</li>
                 </ul>
                 <p>
-                    SDL na odchytávání události 
+                    SDL všechny události odchytává do fronty, je pouze na programátorovi
+                    jak tuto frontu obslouží. V našem programu postupně všechny události
+                    z fronty vytahujeme a ukládáme. Narazíme-li, na událost ukončení. Program
+                    se okamžité ukončí.
+                </p>
+                <p>
+                    Poté je potřeba všechny objekty aktualizovat. Pokud některý objekt
+                    měl zareagovat na nějaký signál, musí provést svou herní logiku.
                 </p>
                 
                 <a id="demo"></a>
                 <h1>Demo aplikace</h1>
                 <p>
                     Z důvodu časové tísně jsme se rozhodli implementovat jednoduchou
-                    hru Pong.
+                    hru Pong. Hra obsahuje tři hlavní herní objekty, dvě pádla a jeden
+                    míč. Každé z padel je na jedné straně a jsou ovládány hráči. Mohou
+                    se pohybovat nahoru či dolů. Míček se na začátku hry náhodně začne
+                    přesouvat k jednomu z hráčů. Cílem hráče je míček pádlem odrazit
+                    a zabránit míčku aby se dostalo do prostoru za jeho pádlem.
                 </p>
                 
                 <a id="outro"></a>
@@ -175,6 +197,9 @@ clean:
                     Dobrým pomocníkem (a mnohdy i jediným) se ukázala oficialní dokumentace.
                     Která nejen obsahuje soupis instrukcí, ale také doporučené techniky.
                 </p>
+                <a id="sources"></a>
+                <h1>Zdroje</h1>
+                
             </div>
             <div id="menu">
                 <ul>
