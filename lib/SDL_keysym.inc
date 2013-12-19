@@ -1,4 +1,4 @@
-	SDLK_UNKNOWN:		equ 0
+	SDLK_UNKNOWN		equ 0
 	SDLK_FIRST		equ 0
 	SDLK_BACKSPACE		equ 8
 	SDLK_TAB		equ 9
