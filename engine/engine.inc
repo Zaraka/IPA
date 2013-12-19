@@ -2,6 +2,8 @@
   ;to store all game objects
   struc object
     .pos: resb SDL_Rect_size
+    .velX: resd 1 
+    .velY: resd 1
     .funcDraw: resd 1 ;void*
     .funcUpdate: resd 1 ;void*
     .funcInit: resd 1 ;void* this function should be called at first!

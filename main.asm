@@ -16,15 +16,45 @@ bits 32
  string driver, "software"
  string quitText, "Exiting", 10
  
-objectTry:
+rocket1:
   istruc object
-    at object.positionX, dd 20
-    at object.positionY, dd 30
+    at object.pos+0d, dd 20
+    at object.pos+1d, dd 30
+    at object.pos+2d, dd 16
+    at object.pos+3d, dd 16
+    at object.velX, dd 5
+    at object.velY, dd 2
     ;at object.funcDraw, dd 0
     ;at object.funcUpdate, dd 0
     at object.type, db 1
   iend
- 
+  
+rocket2:
+  istruc object
+    at object.pos+0d, dd 20
+    at object.pos+1d, dd 30
+    at object.pos+2d, dd 16
+    at object.pos+3d, dd 16
+    at object.velX, dd 5
+    at object.velY, dd 2
+    ;at object.funcDraw, dd 0
+    ;at object.funcUpdate, dd 0
+    at object.type, db 1
+  iend 
+  
+ball:
+  istruc object
+    at object.pos+0d, dd 20
+    at object.pos+1d, dd 30
+    at object.pos+2d, dd 16
+    at object.pos+3d, dd 16
+    at object.velX, dd 5
+    at object.velY, dd 2
+    ;at object.funcDraw, dd 0
+    ;at object.funcUpdate, dd 0
+    at object.type, db 1
+  iend 
+  
 screenRect:
  istruc SDL_Rect
   at SDL_Rect.x, dw 0
@@ -57,7 +87,16 @@ event:
 [SECTION .text]
 main:
   call printf, log
+  
+  call SDL_LoadBMP, "./img/rocket.bmp"
+  mov DWOSRD [rocket1 + object.surface], eax
 
+  call SDL_LoadBMP, "./img/rocket.bmp"
+  mov DWOSRD [rocket2 + object.surface], eax
+  
+  call SDL_LoadBMP, "./img/ball.bmp"
+  mov DWOSRD [ball + object.surface], eax  
+  
   call SDL_Init, SDL_INIT_VIDEO
   SDL_Error
   
@@ -75,8 +114,15 @@ _mainLoop:
   cmp eax,byte 0
   je _noEvents
   
+  ;posouvani
+  
+  add objectTry.x, objectTry.velx
+  add objectTry.y, objectTry.vely
+  
   cmp byte [event], byte SDL_QUIT
   je _quitLoop
+  
+  call SDL_Delay, 16
   
 _noEvents:
   mov   DWOSRD [objectTry + object.funcDraw],  SDL_UpdateRect
