@@ -20,14 +20,15 @@
                 width: 300px;
             }
         </style>
-        <link rel="stylesheet" href="http://yandex.st/highlightjs/7.5/styles/default.min.css">
-        <script src="http://yandex.st/highlightjs/7.5/highlight.min.js"></script>
+        <link rel="stylesheet" href="styles/default.css">
+        <script src="highlight.pack.js"></script>
+        <script>hljs.initHighlightingOnLoad();</script>
     </head>
     <body>
         <div id="center">
             <div id="content">
                 <a id="intro"></a>
-                <h1>Dokumentace projektu NASM with SDL pro projekt IPA</h1>
+                <h1>Dokumentace projektu "NASM with SDL" pro projekt IPA</h1>
                 <p>
                     Cílem našeho projektu bylo zprovoznění NASM s knihovnou SDL 1.2
                     Pod operačním systémem Linux, vytvořit jednoduchou demo aplikaci
@@ -35,7 +36,7 @@
                 </p>
                 <p>
                     Pracovali jsme na operačních systémech Kubuntu 13.10 a Fedora 19 s KDE.
-                    Tato dokumentace řeší problémy primárně těchto operačních systémů
+                    Tato dokumentace řeší problémy primárně těchto operačních systémů.
                 </p>
                 <p>
                     Na projektu pracovali:
@@ -73,16 +74,116 @@
                     Z tohoto důvodu Makefile bude vypadat velice jednoduše a defacto
                     bude obsahovat jeden příkaz pro nasm a jeden pro gcc.
                 </p>
+                <pre><code>
+CC=gcc
+CFLAGS=-m32 
+CLIBS=-lc -lSDL
+NASM=nasm
+NFLAGS=-g -f elf32
+BIN=sdl
+
+all: clean sdl
+
+sdl: main.o
+        $(CC) $(CFLAGS) main.o -o $(BIN) $(CLIBS)
+
+main.o:
+        $(NASM) $(NFLAGS) main.asm
+clean:
+        rm -rf *.o
+
+#    
+                </code></pre>
+                <p>
+                    NASM překladač potřebuje vědět pro jakou architekturu má
+                    zdrojový kod zkompilovat. Pro náš projekt jsme si vybrali
+                    32bit. Proto tedy přepínač elf32. Přepínač -g umožňuje binární
+                    soubor debugovat v programu gdb.
+                </p>
+                <p>
+                    Pomocí gcc poté slinkujeme program do binárního souboru.
+                    Přepínač m32 opět říká, že pracujeme ve 32bitovém modu. Má
+                    tedy hledat 32bitové knihovny. Na náš projekt nám stačily knihovny
+                    SDL a Standart C Libraries.
+                </p>
+                <a id="sdl"></a>
+                <h1>O SDL</h1>
+                <p>
+                    SDL je zkratka pro Simple DirectMedia Library. Tato již proslulá
+                    knihovna se vyznačuje obzvlášť nízkou úrovní implementace v C
+                    a vysokou přenositelností na téměř jakékoliv zařízení. 
+                    Dnes již existuje ve dvou verzích. Starší SDL 1.2 a nová SDL 2.0.
+                    My jsme se rozhodli pro starší SDL 1.2, protože obsahuje přímou
+                    podporu vykreslovací driveru x11.
+                </p>
+                <b>Duležité balíčky:</b>
+                <p>
+                    $sudo yum install SDL.i686
+                </p>
+                <p>
+                    $sudo apt-get SDL.i386
+                </p>
+                <p>
+                    
+                </p>
+                <a id="engine"></a>
+                <h1>Herní Engine</h1>
+                <p>
+                    Herní Engine je jakési jádro počítačové hry, obsahuje zejména 
+                    nástroje pro práci vykreslování grafiky, přehravání zvuků, odchytávání
+                    kláves či třeba síťovou komunikací.
+                </p>
+                <p>
+                    Všechny hry takové jádro mají, ať už v jednodušší či složitější podobě. 
+                    My jsme nebyli vyjímka.
+                </p>
+                <b>Herní smyčka</b>
+                <p>
+                    Celý herní program běží ve smyčce, která by se dala popsat takto.
+                </p>
+                <ul>
+                    <li>Odchytnutí Událostí</li>
+                    <li>Zpracování událostí/uložení pro pozdější potřeby</li>
+                    <li>Aktualizace všech herních, neherních objektů</li>
+                    <li>Překreslení obrazovky, všech objektů</li>
+                </ul>
+                <p>
+                    SDL na odchytávání události 
+                </p>
                 
+                <a id="demo"></a>
+                <h1>Demo aplikace</h1>
+                <p>
+                    Z důvodu časové tísně jsme se rozhodli implementovat jednoduchou
+                    hru Pong.
+                </p>
+                
+                <a id="outro"></a>
+                <h1>Závěrem</h1>
+                <p>
+                    Projekt utrpěl obzvlášť nedostatkem času, IFJ a INP se nakonec
+                    ukázalo jako mnohem náročnější než jsme zpočátku předpokládali.
+                </p>
+                <p>
+                    Přesto jsme se mnohé naučili. Implementace celé aplikace v NASM
+                    nutí programátora mnohem vice přemýšlet o práci s paměti a mnohdy
+                    samotné chyby mu bijou do očí a jsou lépe dohledatelné.
+                </p>
+                <p>
+                    Trnem v oku přesto zůstávají chybové hlášky samotného překladače.
+                    Začátečníka spíše zmate, než aby ho navedly na chybu a její řešení.
+                    Dobrým pomocníkem (a mnohdy i jediným) se ukázala oficialní dokumentace.
+                    Která nejen obsahuje soupis instrukcí, ale také doporučené techniky.
+                </p>
             </div>
             <div id="menu">
                 <ul>
-                    <li><a href="#">Úvod</a></li>
-                    <li><a href="#">O NASM a GCC</a></li>
-                    <li><a href="#">O SDL</a></li>
-                    <li><a href="#">Herní Engine</a></li>
-                    <li><a href="#">Demo aplikace</a></li>
-                    <li><a href="#">Závěr</a></li>
+                    <li><a href="intro">Úvod</a></li>
+                    <li><a href="nasmgcc">O NASM a GCC</a></li>
+                    <li><a href="gcc">O SDL</a></li>
+                    <li><a href="engine">Herní Engine</a></li>
+                    <li><a href="demo">Demo aplikace</a></li>
+                    <li><a href="outro">Závěrem</a></li>
                 </ul>
             </div>
         </div>
