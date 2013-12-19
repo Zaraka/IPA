@@ -1,3 +1,6 @@
+%ifndef SDL_RWOPS_INC
+%define SDL_RWOPS_INC
+
 ; SDL_rwops.inc
 
 ;Structure is missing because I'm stupid (sorry)
@@ -22,3 +25,5 @@
   extern SDL_WriteBE32 
   extern SDL_WriteLE64 
   extern SDL_WriteBE64 
+  
+%endif

@@ -1,3 +1,6 @@
+%ifndef SDL_VIDEO_INC
+%define SDL_VIDEO_INC
+
 ; SDL video
 
   SDL_SWSURFACE equ 0x00000000
@@ -173,3 +176,5 @@
     
     .refcount: resd 1 ;int
   endstruc
+  
+%endif
