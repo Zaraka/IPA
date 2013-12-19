@@ -63,6 +63,7 @@
   push eax
   push dword 1
   call SDL_LoadBMP_RW
+  add esp, dword 4
  %endmacro
  
  %macro SDL_SaveBMP 1
