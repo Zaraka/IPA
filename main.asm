@@ -180,12 +180,12 @@ _quitLoop:
   ret ;main
   
 initRocket:	;initRocket()
-  
-  ;SDL_LoadBMP imgrocket
+
+  SDL_LoadBMP imgrocket
   ret
 
 initBall:
-  ;SDL_LoadBMP imgball
+  SDL_LoadBMP imgball
   ret
   
   

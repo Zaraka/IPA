@@ -1,5 +1,5 @@
-%ifndef SDL_VIDEO_INC
-%define SDL_VIDEO_INC
+;%ifndef SDL_VIDEO_INC
+;%define SDL_VIDEO_INC
 
 ; SDL video
 
@@ -59,14 +59,14 @@
  string _wb, "wb"
  
  %macro SDL_LoadBMP 1
-  push _rb
-  push %1
-  call SDL_RWFromFile
-  add esp, dword 4 * 2
-  push eax
-  push dword 1
-  call SDL_LoadBMP_RW
-  add esp, dword 4
+ ; push _rb
+ ; push %1
+  call SDL_RWFromFile, %1, _rb
+  ;add esp, dword 4 * 2
+ ; push eax
+ ; push dword 1
+  call SDL_LoadBMP_RW, eax, dword 1
+  ;add esp, dword 4
  %endmacro
  
  %macro SDL_SaveBMP 1
@@ -177,4 +177,4 @@
     .refcount: resd 1 ;int
   endstruc
   
-%endif
+;%endif
