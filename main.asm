@@ -18,30 +18,6 @@ bits 32
  string imgrocket, "img/rocket.bmp"
  string imgball, "img/ball.bmp"
  
-; rocket1_rect:
-;   istruc SDL_Rect
-;     at SDL_Rect.x, dw 10
-;     at SDL_Rect.y, dw 200
-;     at SDL_Rect.w, dw 16
-;     at SDL_Rect.h, dw 48
-;   iend
-; 
-; rocket2_rect:
-;   istruc SDL_Rect
-;     at SDL_Rect.x, dw 620
-;     at SDL_Rect.y, dw 200
-;     at SDL_Rect.w, dw 16
-;     at SDL_Rect.h, dw 48
-;   iend
-;   
-; ball_rect:
-;   istruc SDL_Rect
-;     at SDL_Rect.x, dw 312
-;     at SDL_Rect.y, dw 232
-;     at SDL_Rect.w, dw 16
-;     at SDL_Rect.h, dw 16
-;   iend  
- 
 rocket1:
   istruc object
     at object.pos + SDL_Rect.x, dw 10
@@ -50,8 +26,6 @@ rocket1:
     at object.pos + SDL_Rect.h, dw 48
     at object.velX, dd 0
     at object.velY, dd 0
-    ;at object.funcDraw, dd 0
-    ;at object.funcUpdate, dd 0
     at object.type, db 1
   iend
   
@@ -66,8 +40,6 @@ rocket2:
     at object.pos + SDL_Rect.h, dw 48
     at object.velX, dd 0
     at object.velY, dd 0
-    ;at object.funcDraw, dd 0
-    ;at object.funcUpdate, dd 0
     at object.type, db 1
   iend 
   
@@ -77,11 +49,9 @@ ball:
     at object.pos + SDL_Rect.y, dw 216
     at object.pos + SDL_Rect.w, dw 16
     at object.pos + SDL_Rect.h, dw 16
-    at object.velX, dd 1
+    at object.velX, dd 3
     at object.velY, dd 0
-    ;at object.funcDraw, dd 0
-    ;at object.funcUpdate, dd 0
-    at object.type, db 1
+    at object.type, db 2
   iend 
   
 screenRect:
@@ -127,23 +97,14 @@ main:
   call SDL_WM_SetCaption, windowTitle, 0
   call SDL_FillRect, [hScreen], screenRect, 1000
     
-   mov DWORD [rocket1 + object.funcInit], initRocket
-   mov DWORD [rocket2 + object.funcInit], initRocket
+   mov DWORD [rocket1 + object.funcInit], initRocket1
+   mov DWORD [rocket2 + object.funcInit], initRocket2
    mov DWORD [ball + object.funcInit], initBall
    
    call [rocket1 + object.funcInit]
-   mov DWORD [rocket1 + object.surface], eax
-  
-  call [rocket2 + object.funcInit]
-  mov DWORD [rocket2 + object.surface], eax
-
-  
+   call [rocket2 + object.funcInit]
    call [ball + object.funcInit]
-   mov DWORD [ball + object.surface], eax  
-  
-  
-
-  
+   
   ;jmp _quitLoop
 _mainLoop:
   call SDL_PollEvent, event
@@ -159,13 +120,9 @@ _mainLoop:
   
   _noEvents:
   
-  mov eax, [ball + object.pos + SDL_Rect.x]
-  add eax, [ball + object.velX]
-  mov [ball + object.pos + SDL_Rect.x], eax
-  
-  mov eax, [ball + object.pos + SDL_Rect.y]
-  add eax, [ball + object.velY]
-  mov [ball + object.pos + SDL_Rect.y], eax
+  call [rocket1 + object.funcUpdate]
+  call [rocket2 + object.funcUpdate]
+  call [ball + object.funcUpdate]  
   
   call SDL_FillRect, [hScreen], screenRect, 0
   
@@ -180,9 +137,6 @@ _mainLoop:
   call SDL_Flip, [hScreen],0,0,0,0
   ;call SDL_UpdateRect, [hScreen],0,0,0,0
 
-  
-  
-  
 
   jmp _mainLoop
 _quitLoop:
@@ -191,13 +145,61 @@ _quitLoop:
   call SDL_Quit
   
   ret ;main
-  
-initRocket:	;initRocket()
+
+initRocket1:	;initRocket()
   SDL_LoadBMP imgrocket
+  mov DWORD [rocket1 + object.surface], eax
+   
+  mov DWORD [rocket1 + object.funcUpdate], updateRocket1
+  
+  ret  
+  
+initRocket2:	;initRocket()
+  SDL_LoadBMP imgrocket
+  mov DWORD [rocket2 + object.surface], eax
+  
+  mov DWORD [rocket2 + object.funcUpdate], updateRocket2
+  
   ret
 
 initBall:
   SDL_LoadBMP imgball
+  mov DWORD [ball + object.surface], eax  
+  
+  mov DWORD [ball + object.funcUpdate], updateBall
+  
   ret
   
+updateRocket1:
+  mov eax, [rocket1 + object.pos + SDL_Rect.x]
+  add eax, [rocket1 + object.velX]
+  mov [rocket1 + object.pos + SDL_Rect.x], eax
   
+  mov eax, [rocket1 + object.pos + SDL_Rect.y]
+  add eax, [rocket1 + object.velY]
+  mov [rocket1 + object.pos + SDL_Rect.y], eax
+
+  ret
+
+updateRocket2:
+  mov eax, [rocket2 + object.pos + SDL_Rect.x]
+  add eax, [rocket2 + object.velX]
+  mov [rocket2 + object.pos + SDL_Rect.x], eax
+  
+  mov eax, [rocket2 + object.pos + SDL_Rect.y]
+  add eax, [rocket2 + object.velY]
+  mov [rocket2 + object.pos + SDL_Rect.y], eax
+
+  ret
+  
+updateBall:
+
+  mov eax, [ball + object.pos + SDL_Rect.x]
+  add eax, [ball + object.velX]
+  mov [ball + object.pos + SDL_Rect.x], eax
+  
+  mov eax, [ball + object.pos + SDL_Rect.y]
+  add eax, [ball + object.velY]
+  mov [ball + object.pos + SDL_Rect.y], eax
+
+  ret
