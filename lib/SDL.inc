@@ -57,8 +57,6 @@
   ;extern SDL_SetRenderDrawColor
   ;extern SDL_RenderClear
   ;extern SDL_RenderPresent
-  extern SDL_LoadBMP
-  extern SDL_Delay
   ;--------------------THIS SHOULD BE MOVED--------------------------
   
   ;SDL.h
