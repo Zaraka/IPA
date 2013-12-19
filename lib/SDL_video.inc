@@ -142,7 +142,7 @@
     
     .private_hwdata: resd 1 ;struct private_hwdata*
     
-    .clip_rect: SDL_Rect_size
+    .clip_rect: resb SDL_Rect_size
     
     .unused1: resd 1 ;uint32
     .locked: resd 1 ;uint32
