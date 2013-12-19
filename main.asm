@@ -15,8 +15,8 @@ bits 32
  string renderDriver, "SDL_RENDER_DRIVER"
  string driver, "software"
  string quitText, "Exiting", 10
- string imgrocket, "./img/rocket.bmp", 10
- string imgball, "./img/ball.bmp", 10
+ string imgrocket, "img/rocket.bmp"
+ string imgball, "img/ball.bmp", 10
  
 ; rocket1_rect:
 ;   istruc SDL_Rect
@@ -120,7 +120,7 @@ main:
   call SDL_Init, SDL_INIT_VIDEO
   SDL_Error
  
-  call SDL_SetVideoMode, 640, 480, 32, 0;SDL_DOUBLEBUF
+  call SDL_SetVideoMode, 640, 480, 8, 0;SDL_DOUBLEBUF
   mov [hScreen], eax
   SDL_Error_NULL 
  
@@ -142,7 +142,7 @@ main:
 ;   mov DWORD [ball + object.surface], eax  
   
   
-  call SDL_UpperBlit, rocket1 + object.surface, 0, [hScreen], [rocket1 + object.pos]
+  call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
   SDL_Error
   
 
@@ -168,6 +168,8 @@ _mainLoop:
 _noEvents:
   
   
+  
+
   jmp _mainLoop
 _quitLoop:
   call printf, quitText

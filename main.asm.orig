@@ -6,8 +6,6 @@ bits 32
 
   global main
   
-  
-  
 [SECTION .data]
  string initError, "SDL", 10
  string windowTitle, "ASM SDL"
@@ -17,10 +15,8 @@ bits 32
  string renderDriver, "SDL_RENDER_DRIVER"
  string driver, "software"
  string quitText, "Exiting", 10
- string imgrocket, "./img/rocket.bmp", 10
- string imgball, "./img/ball.bmp", 10
- 
- 
+ string imgrocket, "img/rocket.bmp"
+ string imgball, "img/ball.bmp", 10
  
 ; rocket1_rect:
 ;   istruc SDL_Rect
@@ -31,7 +27,7 @@ bits 32
 ;   iend
 ; 
 ; rocket2_rect:
-;    istruc SDL_Rect
+;   istruc SDL_Rect
 ;     at SDL_Rect.x, dw 620
 ;     at SDL_Rect.y, dw 200
 ;     at SDL_Rect.w, dw 16
@@ -124,7 +120,7 @@ main:
   call SDL_Init, SDL_INIT_VIDEO
   SDL_Error
  
-  call SDL_SetVideoMode, 640, 480, 8, 0;SDL_DOUBLEBUF
+  call SDL_SetVideoMode, 640, 480, 32, 0;SDL_DOUBLEBUF
   mov [hScreen], eax
   SDL_Error_NULL 
  
@@ -145,15 +141,16 @@ main:
 ;   call [ball + object.funcInit]
 ;   mov DWORD [ball + object.surface], eax  
   
-<<<<<<< HEAD
-=======
   
+<<<<<<< HEAD
+  call SDL_UpperBlit, rocket1 + object.surface, 0, [hScreen], [rocket1 + object.pos]
+=======
   call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
-  ;SDL_ERROR
+>>>>>>> 5d5b35d6b07c784e60c8f93a45e4efb9ea0d65fc
+  SDL_Error
   
 
   
->>>>>>> 583f59c2a2787b836aefd2ed9bb2156b97309750
   ;jmp _quitLoop
 _mainLoop:
   call SDL_PollEvent, event
@@ -175,8 +172,6 @@ _mainLoop:
 _noEvents:
   
   
-  
-
   jmp _mainLoop
 _quitLoop:
   call printf, quitText
