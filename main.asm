@@ -16,7 +16,7 @@ bits 32
  string driver, "software"
  string quitText, "Exiting", 10
  string imgrocket, "img/rocket.bmp"
- string imgball, "img/ball.bmp", 10
+ string imgball, "img/ball.bmp"
  
 ; rocket1_rect:
 ;   istruc SDL_Rect
@@ -48,8 +48,8 @@ rocket1:
     at object.pos + SDL_Rect.y, dw 200
     at object.pos + SDL_Rect.w, dw 16
     at object.pos + SDL_Rect.h, dw 48
-    at object.velX, dd 5
-    at object.velY, dd 2
+    at object.velX, dd 0
+    at object.velY, dd 0
     ;at object.funcDraw, dd 0
     ;at object.funcUpdate, dd 0
     at object.type, db 1
@@ -60,12 +60,12 @@ rocket1:
   
 rocket2:
   istruc object
-    at object.pos + SDL_Rect.x, dw 620
+    at object.pos + SDL_Rect.x, dw 614
     at object.pos + SDL_Rect.y, dw 200
     at object.pos + SDL_Rect.w, dw 16
     at object.pos + SDL_Rect.h, dw 48
-    at object.velX, dd 5
-    at object.velY, dd 2
+    at object.velX, dd 0
+    at object.velY, dd 0
     ;at object.funcDraw, dd 0
     ;at object.funcUpdate, dd 0
     at object.type, db 1
@@ -74,11 +74,11 @@ rocket2:
 ball:
   istruc object
     at object.pos + SDL_Rect.x, dw 312
-    at object.pos + SDL_Rect.y, dw 232
+    at object.pos + SDL_Rect.y, dw 216
     at object.pos + SDL_Rect.w, dw 16
     at object.pos + SDL_Rect.h, dw 16
-    at object.velX, dd 5
-    at object.velY, dd 2
+    at object.velX, dd 1
+    at object.velY, dd 0
     ;at object.funcDraw, dd 0
     ;at object.funcUpdate, dd 0
     at object.type, db 1
@@ -120,16 +120,16 @@ main:
   call SDL_Init, SDL_INIT_VIDEO
   SDL_Error
  
-  call SDL_SetVideoMode, 640, 480, 8, 0;SDL_DOUBLEBUF
+  call SDL_SetVideoMode, 640, 480, 8, SDL_DOUBLEBUF
   mov [hScreen], eax
   SDL_Error_NULL 
  
   call SDL_WM_SetCaption, windowTitle, 0
-  ;call SDL_FillRect, [hScreen], screenRect, 1000
+  call SDL_FillRect, [hScreen], screenRect, 1000
     
    mov DWORD [rocket1 + object.funcInit], initRocket
    mov DWORD [rocket2 + object.funcInit], initRocket
-   mov DWORD [ball + object.funcInit], ball
+   mov DWORD [ball + object.funcInit], initBall
    
    call [rocket1 + object.funcInit]
    mov DWORD [rocket1 + object.surface], eax
@@ -138,12 +138,9 @@ main:
   mov DWORD [rocket2 + object.surface], eax
 
   
-;   call [ball + object.funcInit]
-;   mov DWORD [ball + object.surface], eax  
+   call [ball + object.funcInit]
+   mov DWORD [ball + object.surface], eax  
   
-  
-  call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
-  SDL_Error
   
 
   
@@ -155,17 +152,34 @@ _mainLoop:
   
   ;posouvani
   
-  ;add objectTry.x, objectTry.velx
-  ;add objectTry.y, objectTry.vely
+
   
   cmp byte [event], byte SDL_QUIT
   je _quitLoop
   
+  _noEvents:
+  
+  mov eax, [ball + object.pos + SDL_Rect.x]
+  add eax, [ball + object.velX]
+  mov [ball + object.pos + SDL_Rect.x], eax
+  
+  mov eax, [ball + object.pos + SDL_Rect.y]
+  add eax, [ball + object.velY]
+  mov [ball + object.pos + SDL_Rect.y], eax
+  
+  call SDL_FillRect, [hScreen], screenRect, 0
+  
+  call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
+  SDL_Error
+  call SDL_UpperBlit, [rocket2 + object.surface], 0, [hScreen], rocket2 + object.pos
+  SDL_Error
+  call SDL_UpperBlit, [ball + object.surface], 0, [hScreen], ball + object.pos
+  SDL_Error  
+  
   call SDL_Delay, 16
-  ;call SDL_Flip, [hScreen],0,0,0,0
-  call SDL_UpdateRect, [hScreen],0,0,0,0
-  jmp _mainLoop
-_noEvents:
+  call SDL_Flip, [hScreen],0,0,0,0
+  ;call SDL_UpdateRect, [hScreen],0,0,0,0
+
   
   
   
