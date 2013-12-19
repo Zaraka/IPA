@@ -1,3 +1,6 @@
+%ifndef SDL_EVENT_INC
+%define SDL_EVENT_INC
+  
   %include 'lib/SDL_keysym.inc'
   %include 'lib/SDL_mouse.inc'
   %include 'lib/SDL_joystick.inc'
@@ -154,3 +157,5 @@
     .type: resb 1
     .msg: resd 1
   endstruc
+
+%endif

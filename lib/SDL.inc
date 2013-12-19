@@ -12,6 +12,8 @@
 ; They will be released for public. If anyone will ever use this (you should not)
 ; and find any bugs, contact me
 
+%ifndef SDL_INC
+%define SDL_INC
 
 ;general library
 %include 'lib/general.inc'
@@ -131,3 +133,4 @@
   %%end:
   %endmacro
  
+%endif

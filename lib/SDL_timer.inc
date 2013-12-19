@@ -1,8 +1,13 @@
-;-------------------------TIMER------------------------------
+%ifndef SDL_TIMER_INC
+%define SDL_TIMER_INC
 
-extern SDL_GetTicks
-extern SDL_Delay
-extern SDL_SetTimer
+  ;-------------------------TIMER------------------------------
 
-extern SDL_AddTimer
-extern SDL_RemoveTimer
+  extern SDL_GetTicks
+  extern SDL_Delay
+  extern SDL_SetTimer
+
+  extern SDL_AddTimer
+  extern SDL_RemoveTimer
+
+%endif

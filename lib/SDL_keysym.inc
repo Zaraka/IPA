@@ -1,3 +1,6 @@
+%ifndef SDL_KEYSYM_INC
+%define SDL_KEYSYM_INC
+
 	SDLK_UNKNOWN		equ 0
 	SDLK_FIRST		equ 0
 	SDLK_BACKSPACE		equ 8
@@ -258,4 +261,5 @@
 	SDLK_POWER		equ 320		;< Power Macintosh power key 
 	SDLK_EURO		equ 321		;< Some european keyboards 
 	SDLK_UNDO		equ 322		;< Atari keyboard has Undo 
-        
+       
+%endif

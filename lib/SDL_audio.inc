@@ -1,3 +1,6 @@
+%ifndef SDL_AUDIO_INC
+%define SDL_AUDIO_INC
+
 ;---------------------------AUDIO-----------------------------
 
   SDL_MIX_MAXVOLUME equ 128
@@ -48,4 +51,4 @@
   endstruc
   
   
-  
+%endif
