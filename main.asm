@@ -6,6 +6,8 @@ bits 32
 
   global main
   
+  
+  
 [SECTION .data]
  string initError, "SDL", 10
  string windowTitle, "ASM SDL"
@@ -18,6 +20,8 @@ bits 32
  string imgrocket, "./img/rocket.bmp", 10
  string imgball, "./img/ball.bmp", 10
  
+ 
+ 
 ; rocket1_rect:
 ;   istruc SDL_Rect
 ;     at SDL_Rect.x, dw 10
@@ -27,7 +31,7 @@ bits 32
 ;   iend
 ; 
 ; rocket2_rect:
-;   istruc SDL_Rect
+;    istruc SDL_Rect
 ;     at SDL_Rect.x, dw 620
 ;     at SDL_Rect.y, dw 200
 ;     at SDL_Rect.w, dw 16
@@ -142,11 +146,6 @@ main:
 ;   
 ;   call [ball + object.funcInit]
 ;   mov DWORD [ball + object.surface], eax  
-  
-
-
-  
-
   
   ;jmp _quitLoop
 _mainLoop:

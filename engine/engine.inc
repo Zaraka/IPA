@@ -1,5 +1,7 @@
 %ifndef ENGINE
-%define ENGINE
+%define ENGINE
+
+
   ;to store all game objects
   struc object
     .pos: resb SDL_Rect_size

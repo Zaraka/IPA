@@ -1,5 +1,5 @@
-%ifndef SDL_VIDEO_INC
-%define SDL_VIDEO_INC
+;%ifndef SDL_VIDEO_INC
+;%define SDL_VIDEO_INC
 
 ; SDL video
 
@@ -177,4 +177,4 @@
     .refcount: resd 1 ;int
   endstruc
   
-%endif
+;%endif
