@@ -18,6 +18,30 @@ bits 32
  string imgrocket, "./img/rocket.bmp", 10
  string imgball, "./img/ball.bmp", 10
  
+rocket1_rect:
+  istruc SDL_Rect
+    at SDL_Rect.x, dw 10
+    at SDL_Rect.y, dw 200
+    at SDL_Rect.h, dw 48
+    at SDL_Rect.w, dw 16
+  iend
+
+rocket2_rect:
+  istruc SDL_Rect
+    at SDL_Rect.x, dw 620
+    at SDL_Rect.y, dw 200
+    at SDL_Rect.h, dw 48
+    at SDL_Rect.w, dw 16
+  iend
+  
+ball_rect:
+  istruc SDL_Rect
+    at SDL_Rect.x, dw 312
+    at SDL_Rect.y, dw 232
+    at SDL_Rect.h, dw 16
+    at SDL_Rect.w, dw 16
+  iend  
+  
 rocket1:
   istruc object
     ;at object.pos+0d, dd 20
@@ -31,12 +55,15 @@ rocket1:
     at object.type, db 1
   iend
   
+  
+
+  
 rocket2:
   istruc object
-    ;at object.pos+0d, dd 20
-    ;at object.pos+1d, dd 30
-    ;at object.pos+2d, dd 16
-    ;at object.pos+3d, dd 16
+    at object.pos+0d, dd 20
+    at object.pos+1d, dd 30
+    at object.pos+2d, dd 16
+    at object.pos+3d, dd 16
     at object.velX, dd 5
     at object.velY, dd 2
     ;at object.funcDraw, dd 0
@@ -108,7 +135,7 @@ main:
   mov DWORD [ball + object.surface], eax  
   
 
-  call SDL_SetVideoMode, 640, 480, 8, 0
+  call SDL_SetVideoMode, 640, 480, 8, SDL_DOUBLEBUF
   mov [hScreen], eax
   SDL_Error_NULL
   
@@ -131,10 +158,11 @@ _mainLoop:
   je _quitLoop
   
   call SDL_Delay, 16
+  call SDL_Flip, [hScreen],0,0,0,0
   
 _noEvents:
-  mov   DWORD [rocket1 + object.funcDraw],  SDL_UpdateRect
-  call [rocket1 + object.funcDraw], [hScreen],0,0,0,0
+  
+  
   
 
   jmp _mainLoop
