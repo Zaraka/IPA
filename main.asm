@@ -88,18 +88,24 @@ event:
 main:
   call printf, log
   
-  call SDL_LoadBMP, "./img/rocket.bmp"
-  mov DWOSRD [rocket1 + object.surface], eax
-
-  call SDL_LoadBMP, "./img/rocket.bmp"
-  mov DWOSRD [rocket2 + object.surface], eax
-  
-  call SDL_LoadBMP, "./img/ball.bmp"
-  mov DWOSRD [ball + object.surface], eax  
-  
   call SDL_Init, SDL_INIT_VIDEO
   SDL_Error
   
+  
+  mov DWOSRD [rocket1 + object.funcInit], initRocket
+  mov DWOSRD [rocket2 + object.funcInit], initRocket
+  mov DWOSRD [ball + object.funcInit], ball
+  
+  call [rocket1 + object.funcInit]
+  mov DWOSRD [rocket1 + object.surface], eax
+  
+  call [rocket2 + object.funcInit]
+  mov DWOSRD [rocket2 + object.surface], eax
+  
+  call [ball + object.funcInit]
+  mov DWOSRD [ball + object.surface], eax  
+  
+
   call SDL_SetVideoMode, 640, 480, 8, 0
   mov [hScreen], eax
   SDL_Error_NULL
@@ -136,4 +142,13 @@ _quitLoop:
   call SDL_Quit
   
   ret ;main
+  
+initRocket:	;initRocket()
+  call SDL_LoadBMP, "./img/rocket.bmp"
+  ret
+
+initBall:
+  call SDL_LoadBMP, "./img/ball.bmp"
+  ret
+  
   
