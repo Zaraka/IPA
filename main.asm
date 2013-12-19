@@ -15,8 +15,8 @@ bits 32
  string renderDriver, "SDL_RENDER_DRIVER"
  string driver, "software"
  string quitText, "Exiting", 10
- string imgrocket, "./img/rocket.bmp", 10
- string imgball, "./img/ball.bmp", 10
+ string imgrocket, "img/rocket.bmp"
+ string imgball, "img/ball.bmp", 10
  
 ; rocket1_rect:
 ;   istruc SDL_Rect
@@ -143,7 +143,7 @@ main:
   
   
   call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
-  ;SDL_ERROR
+  SDL_Error
   
 
   
