@@ -20,6 +20,7 @@
 %include 'lib/SDL_event.inc'
 %include 'lib/SDL_video.inc'
 %include 'lib/SDL_error.inc'
+%include 'lib/SDL_rwops.inc'
 %include 'lib/SDL_timer.inc'
 ;%include 'lib/SDL_endian.inc'
 %include 'lib/SDL_audio.inc'

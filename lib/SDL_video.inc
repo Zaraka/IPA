@@ -52,6 +52,23 @@
  extern SDL_LoadBMP_RW
  extern SDL_SaveBMP_RW
  
+ string _rb, "rb"
+ string _wb, "wb"
+ 
+ %macro SDL_LoadBMP 1
+  push _rb
+  push %1
+  call SDL_RWFromFile
+  add esp, dword 4 * 2
+  push eax
+  push dword 1
+  call SDL_LoadBMP_RW
+ %endmacro
+ 
+ %macro SDL_SaveBMP 1
+ 
+ %endmacro 
+ 
  extern SDL_SetColorKey
  extern SDL_SetAlpha
  extern SDL_SetClipRect
@@ -89,6 +106,8 @@
  extern SDL_WM_ToggleFullScreen
  extern SDL_WM_GrabInput
  extern SDL_SoftStretch
+ 
+ extern SDL_Flip
  
   ;-----------------------VIDEO STRUCTS------------------------------
   struc SDL_Rect

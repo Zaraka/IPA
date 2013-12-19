@@ -146,11 +146,11 @@ _quitLoop:
   ret ;main
   
 initRocket:	;initRocket()
-  call SDL_LoadBMP, imgrocket
+  SDL_LoadBMP imgrocket
   ret
 
 initBall:
-  call SDL_LoadBMP, imgball
+  SDL_LoadBMP imgball
   ret
   
   
