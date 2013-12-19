@@ -69,6 +69,11 @@
   
   ;SDL_version.h
   extern SDL_Linked_Version
+  
+  ;SDL_loadso.h
+  extern SDL_LoadObject
+  extern SDL_LoadFunction
+  extern SDL_UnloadObject
  
  
   
