@@ -1,4 +1,4 @@
-    SDLK_UNKNOWN		equ 0
+	SDLK_UNKNOWN:		equ 0
 	SDLK_FIRST		equ 0
 	SDLK_BACKSPACE		equ 8
 	SDLK_TAB		equ 9
@@ -38,8 +38,7 @@
 	SDLK_GREATER		equ 62
 	SDLK_QUESTION		equ 63
 	SDLK_AT			equ 64
-	; 
-	   Skip uppercase letters
+	; Skip uppercase letters
 	 
 	SDLK_LEFTBRACKET	equ 91
 	SDLK_BACKSLASH		equ 92
