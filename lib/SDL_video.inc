@@ -59,14 +59,10 @@
  string _wb, "wb"
  
  %macro SDL_LoadBMP 1
- ; push _rb
- ; push %1
   call SDL_RWFromFile, %1, _rb
-  ;add esp, dword 4 * 2
- ; push eax
- ; push dword 1
+  SDL_Error_NULL
   call SDL_LoadBMP_RW, eax, dword 1
-  ;add esp, dword 4
+  SDL_Error_NULL
  %endmacro
  
  %macro SDL_SaveBMP 1
