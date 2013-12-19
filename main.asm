@@ -15,13 +15,15 @@ bits 32
  string renderDriver, "SDL_RENDER_DRIVER"
  string driver, "software"
  string quitText, "Exiting", 10
+ string imgrocket, "./img/rocket.bmp", 10
+ string imgball, "./img/ball.bmp", 10
  
 rocket1:
   istruc object
-    at object.pos+0d, dd 20
-    at object.pos+1d, dd 30
-    at object.pos+2d, dd 16
-    at object.pos+3d, dd 16
+    ;at object.pos+0d, dd 20
+    ;at object.pos+1d, dd 30
+    ;at object.pos+2d, dd 16
+    ;at object.pos+3d, dd 16
     at object.velX, dd 5
     at object.velY, dd 2
     ;at object.funcDraw, dd 0
@@ -31,10 +33,10 @@ rocket1:
   
 rocket2:
   istruc object
-    at object.pos+0d, dd 20
-    at object.pos+1d, dd 30
-    at object.pos+2d, dd 16
-    at object.pos+3d, dd 16
+    ;at object.pos+0d, dd 20
+    ;at object.pos+1d, dd 30
+    ;at object.pos+2d, dd 16
+    ;at object.pos+3d, dd 16
     at object.velX, dd 5
     at object.velY, dd 2
     ;at object.funcDraw, dd 0
@@ -44,10 +46,10 @@ rocket2:
   
 ball:
   istruc object
-    at object.pos+0d, dd 20
-    at object.pos+1d, dd 30
-    at object.pos+2d, dd 16
-    at object.pos+3d, dd 16
+    ;at object.pos+0d, dd 20
+    ;at object.pos+1d, dd 30
+    ;at object.pos+2d, dd 16
+    ;at object.pos+3d, dd 16
     at object.velX, dd 5
     at object.velY, dd 2
     ;at object.funcDraw, dd 0
@@ -89,21 +91,21 @@ main:
   call printf, log
   
   call SDL_Init, SDL_INIT_VIDEO
-  SDL_Error
+  ;SDL_Error
   
   
-  mov DWOSRD [rocket1 + object.funcInit], initRocket
-  mov DWOSRD [rocket2 + object.funcInit], initRocket
-  mov DWOSRD [ball + object.funcInit], ball
+  mov DWORD [rocket1 + object.funcInit], initRocket
+  mov DWORD [rocket2 + object.funcInit], initRocket
+  mov DWORD [ball + object.funcInit], ball
   
   call [rocket1 + object.funcInit]
-  mov DWOSRD [rocket1 + object.surface], eax
+  mov DWORD [rocket1 + object.surface], eax
   
   call [rocket2 + object.funcInit]
-  mov DWOSRD [rocket2 + object.surface], eax
+  mov DWORD [rocket2 + object.surface], eax
   
   call [ball + object.funcInit]
-  mov DWOSRD [ball + object.surface], eax  
+  mov DWORD [ball + object.surface], eax  
   
 
   call SDL_SetVideoMode, 640, 480, 8, 0
@@ -122,8 +124,8 @@ _mainLoop:
   
   ;posouvani
   
-  add objectTry.x, objectTry.velx
-  add objectTry.y, objectTry.vely
+  ;add objectTry.x, objectTry.velx
+  ;add objectTry.y, objectTry.vely
   
   cmp byte [event], byte SDL_QUIT
   je _quitLoop
@@ -131,8 +133,8 @@ _mainLoop:
   call SDL_Delay, 16
   
 _noEvents:
-  mov   DWOSRD [objectTry + object.funcDraw],  SDL_UpdateRect
-  call [objectTry + object.funcDraw], [hScreen],0,0,0,0
+  mov   DWORD [rocket1 + object.funcDraw],  SDL_UpdateRect
+  call [rocket1 + object.funcDraw], [hScreen],0,0,0,0
   
 
   jmp _mainLoop
@@ -144,11 +146,11 @@ _quitLoop:
   ret ;main
   
 initRocket:	;initRocket()
-  call SDL_LoadBMP, "./img/rocket.bmp"
+  call SDL_LoadBMP, imgrocket
   ret
 
 initBall:
-  call SDL_LoadBMP, "./img/ball.bmp"
+  call SDL_LoadBMP, imgball
   ret
   
   
