@@ -1,3 +1,5 @@
+  %include 'SDL_keysym.inc'
+  
   ; SDL Event type ------------------------------------------------
   
        SDL_NOEVENT 		equ 0	;< Unused (do not remove) */
