@@ -1,6 +1,6 @@
-  %include 'SDL_keysym.inc'
-  %include 'SDL_mouse.inc'
-  %include 'SDL_joystick.inc'
+  %include 'lib/SDL_keysym.inc'
+  %include 'lib/SDL_mouse.inc'
+  %include 'lib/SDL_joystick.inc'
   
   ; SDL Event type ------------------------------------------------
   
