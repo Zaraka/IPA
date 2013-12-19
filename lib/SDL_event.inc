@@ -1,4 +1,6 @@
   %include 'SDL_keysym.inc'
+  %include 'SDL_mouse.inc'
+  %include 'SDL_joystick.inc'
   
   ; SDL Event type ------------------------------------------------
   
@@ -39,6 +41,9 @@
   extern SDL_SetEventFilter
   extern SDL_GetEventFilter
   extern SDL_EventState
+  
+  ;SDL_active.h
+  extern SDL_GetAppState
   
   ;-----------------------EVENTS STRUCTS------------------------------
   struc SDL_Event
