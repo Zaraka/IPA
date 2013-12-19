@@ -18,36 +18,36 @@ bits 32
  string imgrocket, "./img/rocket.bmp", 10
  string imgball, "./img/ball.bmp", 10
  
-rocket1_rect:
-  istruc SDL_Rect
-    at SDL_Rect.x, dw 10
-    at SDL_Rect.y, dw 200
-    at SDL_Rect.h, dw 48
-    at SDL_Rect.w, dw 16
-  iend
-
-rocket2_rect:
-  istruc SDL_Rect
-    at SDL_Rect.x, dw 620
-    at SDL_Rect.y, dw 200
-    at SDL_Rect.h, dw 48
-    at SDL_Rect.w, dw 16
-  iend
-  
-ball_rect:
-  istruc SDL_Rect
-    at SDL_Rect.x, dw 312
-    at SDL_Rect.y, dw 232
-    at SDL_Rect.h, dw 16
-    at SDL_Rect.w, dw 16
-  iend  
-  
+; rocket1_rect:
+;   istruc SDL_Rect
+;     at SDL_Rect.x, dw 10
+;     at SDL_Rect.y, dw 200
+;     at SDL_Rect.w, dw 16
+;     at SDL_Rect.h, dw 48
+;   iend
+; 
+; rocket2_rect:
+;   istruc SDL_Rect
+;     at SDL_Rect.x, dw 620
+;     at SDL_Rect.y, dw 200
+;     at SDL_Rect.w, dw 16
+;     at SDL_Rect.h, dw 48
+;   iend
+;   
+; ball_rect:
+;   istruc SDL_Rect
+;     at SDL_Rect.x, dw 312
+;     at SDL_Rect.y, dw 232
+;     at SDL_Rect.w, dw 16
+;     at SDL_Rect.h, dw 16
+;   iend  
+ 
 rocket1:
   istruc object
-    ;at object.pos+0d, dd 20
-    ;at object.pos+1d, dd 30
-    ;at object.pos+2d, dd 16
-    ;at object.pos+3d, dd 16
+    at object.pos + SDL_Rect.x, dw 10
+    at object.pos + SDL_Rect.y, dw 200
+    at object.pos + SDL_Rect.w, dw 16
+    at object.pos + SDL_Rect.h, dw 48
     at object.velX, dd 5
     at object.velY, dd 2
     ;at object.funcDraw, dd 0
@@ -60,10 +60,10 @@ rocket1:
   
 rocket2:
   istruc object
-    at object.pos+0d, dd 20
-    at object.pos+1d, dd 30
-    at object.pos+2d, dd 16
-    at object.pos+3d, dd 16
+    at object.pos + SDL_Rect.x, dw 620
+    at object.pos + SDL_Rect.y, dw 200
+    at object.pos + SDL_Rect.w, dw 16
+    at object.pos + SDL_Rect.h, dw 48
     at object.velX, dd 5
     at object.velY, dd 2
     ;at object.funcDraw, dd 0
@@ -73,10 +73,10 @@ rocket2:
   
 ball:
   istruc object
-    ;at object.pos+0d, dd 20
-    ;at object.pos+1d, dd 30
-    ;at object.pos+2d, dd 16
-    ;at object.pos+3d, dd 16
+    at object.pos + SDL_Rect.x, dw 312
+    at object.pos + SDL_Rect.y, dw 232
+    at object.pos + SDL_Rect.w, dw 16
+    at object.pos + SDL_Rect.h, dw 16
     at object.velX, dd 5
     at object.velY, dd 2
     ;at object.funcDraw, dd 0
@@ -86,10 +86,10 @@ ball:
   
 screenRect:
  istruc SDL_Rect
-  at SDL_Rect.x, dw 0
-  at SDL_Rect.y, dw 0
-  at SDL_Rect.w, dw 10
-  at SDL_Rect.h, dw 10
+  at SDL_Rect.x, dw 10
+  at SDL_Rect.y, dw 10
+  at SDL_Rect.w, dw 100
+  at SDL_Rect.h, dw 100
  iend
  
 event:
@@ -118,30 +118,35 @@ main:
   call printf, log
   
   call SDL_Init, SDL_INIT_VIDEO
-  ;SDL_Error
-  
-  
-  mov DWORD [rocket1 + object.funcInit], initRocket
-  mov DWORD [rocket2 + object.funcInit], initRocket
-  mov DWORD [ball + object.funcInit], ball
-  
-  call [rocket1 + object.funcInit]
-  mov DWORD [rocket1 + object.surface], eax
-  
-  call [rocket2 + object.funcInit]
-  mov DWORD [rocket2 + object.surface], eax
-  
-  call [ball + object.funcInit]
-  mov DWORD [ball + object.surface], eax  
-  
-
+  SDL_Error
+ 
   call SDL_SetVideoMode, 640, 480, 8, SDL_DOUBLEBUF
   mov [hScreen], eax
-  SDL_Error_NULL
-  
+  SDL_Error_NULL 
+ 
   call SDL_WM_SetCaption, windowTitle, 0
   
   call SDL_FillRect, [hScreen], screenRect, 1000
+  
+  mov WORD [rocket1 + object.pos + SDL_Rect.x], WORD 312
+  
+   mov DWORD [rocket1 + object.funcInit], initRocket
+   mov DWORD [rocket2 + object.funcInit], initRocket
+   mov DWORD [ball + object.funcInit], ball
+   
+   call [rocket1 + object.funcInit]
+;   mov DWORD [rocket1 + object.surface], eax
+;   
+;   call [rocket2 + object.funcInit]
+;   mov DWORD [rocket2 + object.surface], eax
+;   
+;   call [ball + object.funcInit]
+;   mov DWORD [ball + object.surface], eax  
+  
+
+
+  
+
   
   ;jmp _quitLoop
 _mainLoop:
@@ -159,7 +164,8 @@ _mainLoop:
   
   call SDL_Delay, 16
   call SDL_Flip, [hScreen],0,0,0,0
-  
+  call SDL_UpdateRect, [hScreen],0,0,0,0
+  jmp _mainLoop
 _noEvents:
   
   
@@ -174,11 +180,12 @@ _quitLoop:
   ret ;main
   
 initRocket:	;initRocket()
-  SDL_LoadBMP imgrocket
+  
+  ;SDL_LoadBMP imgrocket
   ret
 
 initBall:
-  SDL_LoadBMP imgball
+  ;SDL_LoadBMP imgball
   ret
   
   
