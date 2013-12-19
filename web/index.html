@@ -9,23 +9,26 @@
                 margin: 0 auto;
                 width: 1000px;
             }
-            
+
             #content{
                 float: left;
                 width: 670px;
             }
-            
+
             #menu{
                 float: left;
                 width: 300px;
             }
         </style>
+        <link rel="stylesheet" href="styles/default.css">
+        <script src="highlight.pack.js"></script>
+        <script>hljs.initHighlightingOnLoad();</script>
     </head>
     <body>
         <div id="center">
             <div id="content">
                 <a id="intro"></a>
-                <h1>Dokumentace projektu NASM with SDL pro projekt IPA</h1>
+                <h1>Dokumentace projektu "NASM with SDL" pro projekt IPA</h1>
                 <p>
                     Cílem našeho projektu bylo zprovoznění NASM s knihovnou SDL 1.2
                     Pod operačním systémem Linux, vytvořit jednoduchou demo aplikaci
@@ -33,14 +36,14 @@
                 </p>
                 <p>
                     Pracovali jsme na operačních systémech Kubuntu 13.10 a Fedora 19 s KDE.
-                    Tato dokumentace řeší problémy primárně těchto operačních systémů
+                    Tato dokumentace řeší problémy primárně těchto operačních systémů.
                 </p>
                 <p>
                     Na projektu pracovali:
                     Nikita Vaňků (xvanku00)
                     Radim Kratochvíl (xkrato35)
                 </p>
-                
+
                 <a id="nasmgcc"></a>
                 <h1>O NASM a GCC</h1>
                 <p>
@@ -48,15 +51,164 @@
                     nijak těžké, na většině distribucí je zahrnut přímo v baličkovacím
                     systému.
                 </p>
+                <p>
+                    Otázka zůstava při linkování zdrojových kodu a knihoven dohromady.
+                    NASM doporučuje používat program ld, pro zjednodušení je ale možno
+                    použít překladač GCC, tedy jeho linkovací část a soubor Makefile.
+                    Vytvořením jednoho Makefilu si můžeme ušetřit spoustu práce
+                </p>
+                <b>Důležité balíčky:</b>
+                <p>
+                    $sudo yum install nasm gcc
+                </p>
+                <p>
+                    $sudo apt-get nasm gcc
+                </p>
+                <p>
+                    V NASM je definovano macro include, které zkopíruje více souborů
+                    do sebe, využitím tohoto macra můžeme program šikovně rozdělit a
+                    přitom ho míti v celku, jelikož překladač nasm, před přeložením
+                    jednotlivých části všechny soubory sloučí do jednoho.
+                </p>
+                <p>
+                    Z tohoto důvodu Makefile bude vypadat velice jednoduše a defacto
+                    bude obsahovat jeden příkaz pro nasm a jeden pro gcc.
+                </p>
+                <pre><code>
+CC=gcc
+CFLAGS=-m32 
+CLIBS=-lc -lSDL
+NASM=nasm
+NFLAGS=-g -f elf32
+BIN=sdl
+
+all: clean sdl
+
+sdl: main.o
+        $(CC) $(CFLAGS) main.o -o $(BIN) $(CLIBS)
+
+main.o:
+        $(NASM) $(NFLAGS) main.asm
+clean:
+        rm -rf *.o
+
+#    
+                </code></pre>
+                <p>
+                    NASM překladač potřebuje vědět pro jakou architekturu má
+                    zdrojový kod zkompilovat. Pro náš projekt jsme si vybrali
+                    32bit. Proto tedy přepínač elf32. Přepínač -g umožňuje binární
+                    soubor debugovat v programu gdb.
+                </p>
+                <p>
+                    Pomocí gcc poté slinkujeme program do binárního souboru.
+                    Přepínač m32 opět říká, že pracujeme ve 32bitovém modu. Má
+                    tedy hledat 32bitové knihovny. Na náš projekt nám stačily knihovny
+                    SDL a Standart C Libraries.
+                </p>
+                <a id="sdl"></a>
+                <h1>O SDL</h1>
+                <p>
+                    SDL je zkratka pro Simple DirectMedia Library. Tato již proslulá
+                    knihovna se vyznačuje obzvlášť nízkou úrovní implementace v C
+                    a vysokou přenositelností na téměř jakékoliv zařízení. 
+                    Dnes již existuje ve dvou verzích. Starší SDL 1.2 a nová SDL 2.0.
+                    My jsme se rozhodli pro starší SDL 1.2, protože obsahuje přímou
+                    podporu vykreslovací driveru x11.
+                </p>
+                <p>
+                    Homepage projektu <a href="http://www.libsdl.org/">www.libsdl.org</a>.
+                </p>
+                <b>Duležité balíčky:</b>
+                <p>
+                    $sudo yum install SDL.i686
+                </p>
+                <p>
+                    $sudo apt-get SDL.i386
+                </p>
+                <p>
+                    SDL obsahuje všechny potřebné nástroje na vytvoření herního enginu.
+                    Jeden z cílů projektu bylo vytvořit include soubory, které obsahují
+                    definice struktur, konstant a funkcí celé knihovny. Tyto include soubory
+                    se mohou využít v dalších projektech.
+                </p>
+                <p>
+                    Pozn. Né všechny funkce byly otestované, některé funkce v SDL jsou
+                    řešeny pomocí make, makra které jsme použili my jsme přepsali, ovšem nejsou
+                    kompletní.
+                </p>
+                <a id="engine"></a>
+                <h1>Herní Engine</h1>
+                <p>
+                    Herní Engine je jakési jádro počítačové hry, obsahuje zejména 
+                    nástroje pro práci vykreslování grafiky, přehravání zvuků, odchytávání
+                    kláves či třeba síťovou komunikací.
+                </p>
+                <p>
+                    Všechny hry takové jádro mají, ať už v jednodušší či složitější podobě. 
+                    My jsme nebyli vyjímka.
+                </p>
+                <b>Herní smyčka</b>
+                <p>
+                    Celý herní program běží ve smyčce, která by se dala popsat takto.
+                </p>
+                <ul>
+                    <li>Odchytnutí Událostí</li>
+                    <li>Zpracování událostí/uložení pro pozdější potřeby</li>
+                    <li>Aktualizace všech herních, neherních objektů</li>
+                    <li>Překreslení obrazovky, všech objektů</li>
+                </ul>
+                <p>
+                    SDL všechny události odchytává do fronty, je pouze na programátorovi
+                    jak tuto frontu obslouží. V našem programu postupně všechny události
+                    z fronty vytahujeme a ukládáme. Narazíme-li, na událost ukončení. Program
+                    se okamžité ukončí.
+                </p>
+                <p>
+                    Poté je potřeba všechny objekty aktualizovat. Pokud některý objekt
+                    měl zareagovat na nějaký signál, musí provést svou herní logiku.
+                </p>
+                
+                <a id="demo"></a>
+                <h1>Demo aplikace</h1>
+                <p>
+                    Z důvodu časové tísně jsme se rozhodli implementovat jednoduchou
+                    hru Pong. Hra obsahuje tři hlavní herní objekty, dvě pádla a jeden
+                    míč. Každé z padel je na jedné straně a jsou ovládány hráči. Mohou
+                    se pohybovat nahoru či dolů. Míček se na začátku hry náhodně začne
+                    přesouvat k jednomu z hráčů. Cílem hráče je míček pádlem odrazit
+                    a zabránit míčku aby se dostalo do prostoru za jeho pádlem.
+                </p>
+                
+                <a id="outro"></a>
+                <h1>Závěrem</h1>
+                <p>
+                    Projekt utrpěl obzvlášť nedostatkem času, IFJ a INP se nakonec
+                    ukázalo jako mnohem náročnější než jsme zpočátku předpokládali.
+                </p>
+                <p>
+                    Přesto jsme se mnohé naučili. Implementace celé aplikace v NASM
+                    nutí programátora mnohem vice přemýšlet o práci s paměti a mnohdy
+                    samotné chyby mu bijou do očí a jsou lépe dohledatelné.
+                </p>
+                <p>
+                    Trnem v oku přesto zůstávají chybové hlášky samotného překladače.
+                    Začátečníka spíše zmate, než aby ho navedly na chybu a její řešení.
+                    Dobrým pomocníkem (a mnohdy i jediným) se ukázala oficialní dokumentace.
+                    Která nejen obsahuje soupis instrukcí, ale také doporučené techniky.
+                </p>
+                <a id="sources"></a>
+                <h1>Zdroje</h1>
+                
             </div>
             <div id="menu">
                 <ul>
-                    <li><a href="#">Úvod</a></li>
-                    <li><a href="#">O NASM a GCC</a></li>
-                    <li><a href="#">O SDL</a></li>
-                    <li><a href="#">Herní Engine</a></li>
-                    <li><a href="#">Demo aplikace</a></li>
-                    <li><a href="#">Závěr</a></li>
+                    <li><a href="intro">Úvod</a></li>
+                    <li><a href="nasmgcc">O NASM a GCC</a></li>
+                    <li><a href="gcc">O SDL</a></li>
+                    <li><a href="engine">Herní Engine</a></li>
+                    <li><a href="demo">Demo aplikace</a></li>
+                    <li><a href="outro">Závěrem</a></li>
                 </ul>
             </div>
         </div>
