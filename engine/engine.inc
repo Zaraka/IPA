@@ -1,8 +1,10 @@
 
+  ;to store all game objects
   struc object
-    .positionX: resd 1
-    .positionY: resd 1
-    .funcDraw: resd 1
-    .funcUpdate: resd 1
-    .type: resb 1
+    .pos: resb SDL_Rect_size
+    .funcDraw: resd 1 ;void*
+    .funcUpdate: resd 1 ;void*
+    .funcInit: resd 1 ;void* this function should be called at first!
+    .type: resb 1 ;byte enum
+    .surface: resd 1 ;SDL_Surface*
   endstruc
