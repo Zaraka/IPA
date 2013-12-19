@@ -1,6 +1,5 @@
-%ifndef ENGINE
-%define ENGINE
-
+%ifndef ENGINE_INC
+%define ENGINE_INC
 
   ;to store all game objects
   struc object

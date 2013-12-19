@@ -6,8 +6,6 @@ bits 32
 
   global main
   
-  
-  
 [SECTION .data]
  string initError, "SDL", 10
  string windowTitle, "ASM SDL"
@@ -20,8 +18,6 @@ bits 32
  string imgrocket, "./img/rocket.bmp", 10
  string imgball, "./img/ball.bmp", 10
  
- 
- 
 ; rocket1_rect:
 ;   istruc SDL_Rect
 ;     at SDL_Rect.x, dw 10
@@ -31,7 +27,7 @@ bits 32
 ;   iend
 ; 
 ; rocket2_rect:
-;    istruc SDL_Rect
+;   istruc SDL_Rect
 ;     at SDL_Rect.x, dw 620
 ;     at SDL_Rect.y, dw 200
 ;     at SDL_Rect.w, dw 16
@@ -90,10 +86,10 @@ ball:
   
 screenRect:
  istruc SDL_Rect
-  at SDL_Rect.x, dw 10
-  at SDL_Rect.y, dw 10
-  at SDL_Rect.w, dw 100
-  at SDL_Rect.h, dw 100
+  at SDL_Rect.x, dw 0
+  at SDL_Rect.y, dw 0
+  at SDL_Rect.w, dw 640
+  at SDL_Rect.h, dw 480
  iend
  
 event:
@@ -124,28 +120,32 @@ main:
   call SDL_Init, SDL_INIT_VIDEO
   SDL_Error
  
-  call SDL_SetVideoMode, 640, 480, 8, SDL_DOUBLEBUF
+  call SDL_SetVideoMode, 640, 480, 8, 0;SDL_DOUBLEBUF
   mov [hScreen], eax
   SDL_Error_NULL 
  
   call SDL_WM_SetCaption, windowTitle, 0
-  
-  call SDL_FillRect, [hScreen], screenRect, 1000
-  
-  mov WORD [rocket1 + object.pos + SDL_Rect.x], WORD 312
-  
+  ;call SDL_FillRect, [hScreen], screenRect, 1000
+    
    mov DWORD [rocket1 + object.funcInit], initRocket
    mov DWORD [rocket2 + object.funcInit], initRocket
    mov DWORD [ball + object.funcInit], ball
    
    call [rocket1 + object.funcInit]
-;   mov DWORD [rocket1 + object.surface], eax
-;   
-;   call [rocket2 + object.funcInit]
-;   mov DWORD [rocket2 + object.surface], eax
-;   
+   mov DWORD [rocket1 + object.surface], eax
+  
+  call [rocket2 + object.funcInit]
+  mov DWORD [rocket2 + object.surface], eax
+
+  
 ;   call [ball + object.funcInit]
 ;   mov DWORD [ball + object.surface], eax  
+  
+  
+  call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
+  ;SDL_ERROR
+  
+
   
   ;jmp _quitLoop
 _mainLoop:
@@ -162,7 +162,7 @@ _mainLoop:
   je _quitLoop
   
   call SDL_Delay, 16
-  call SDL_Flip, [hScreen],0,0,0,0
+  ;call SDL_Flip, [hScreen],0,0,0,0
   call SDL_UpdateRect, [hScreen],0,0,0,0
   jmp _mainLoop
 _noEvents:
@@ -179,12 +179,11 @@ _quitLoop:
   ret ;main
   
 initRocket:	;initRocket()
-  
-  ;SDL_LoadBMP imgrocket
+  SDL_LoadBMP imgrocket
   ret
 
 initBall:
-  ;SDL_LoadBMP imgball
+  SDL_LoadBMP imgball
   ret
   
   
