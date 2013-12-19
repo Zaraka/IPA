@@ -46,18 +46,34 @@ updateRocket1:
   mov eax, [rocket1 + object.pos + SDL_Rect.y]
   add eax, [rocket1 + object.velY]
   mov [rocket1 + object.pos + SDL_Rect.y], eax
+  cmp [rocket1 + object.pos + SDL_Rect.y], word 432
+  jb _endUpdateRocket1
+  mov [rocket1 + object.pos + SDL_Rect.y], word 432
+_endUpdateRocket1:
+  cmp [rocket1 + object.pos + SDL_Rect.y], word 5
+  ja _endUpdateRocket1Next
+  mov [rocket1 + object.pos + SDL_Rect.y], word 5
 
+_endUpdateRocket1Next:  
   ret
 
 updateRocket2:
   mov eax, [rocket2 + object.pos + SDL_Rect.x]
   add eax, [rocket2 + object.velX]
   mov [rocket2 + object.pos + SDL_Rect.x], eax
-  
+
   mov eax, [rocket2 + object.pos + SDL_Rect.y]
   add eax, [rocket2 + object.velY]
   mov [rocket2 + object.pos + SDL_Rect.y], eax
-
+  cmp [rocket2 + object.pos + SDL_Rect.y], word 432
+  jb _endUpdateRocket2
+  mov [rocket2 + object.pos + SDL_Rect.y], word 432
+_endUpdateRocket2:
+  cmp [rocket2 + object.pos + SDL_Rect.y], word 5
+  ja _endUpdateRocket2Next
+  mov [rocket2 + object.pos + SDL_Rect.y], word 5
+_endUpdateRocket2Next:  
+  
   ret
   
 updateBall:
@@ -86,22 +102,22 @@ checkKey:
   
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_DOWN
   jne _presedNextUp
-  mov [presedDown], byte 1 
+  mov [rocket2 + object.velY], dword 5 
 
 _presedNextUp:  
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_UP
   jne _presedNextDown
-  mov [presedUp], byte 1 
+  mov [rocket2 + object.velY], dword -5 
 
 _presedNextDown:  
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_s
   jne _presedNextW 
-  mov [presedS], byte 1 
+  mov [rocket1 + object.velY], dword 5 
 
 _presedNextW:  
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_w
   jne _NoKeyDown
-  mov [presedW], byte 1 
+  mov [rocket1 + object.velY], dword -5 
   
   jmp _action
 _NoKeyDown:  
@@ -110,55 +126,26 @@ cmp word [event + SDL_Event.type], word SDL_KEYUP
   
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_DOWN
   jne _pullNextUp
-  mov [presedDown], byte 0 
+  mov [rocket2 + object.velY], dword 0 
   
 _pullNextUp:
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_UP
   jne _pullNextS
-  mov [presedUp], byte 0 
+  mov [rocket2 + object.velY], dword 0 
   
 _pullNextS:
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_s
   jne _pullNextW
-  mov [presedS], byte 0
+  mov [rocket1 + object.velY], dword 0
 
 _pullNextW:  
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_w
   jne _action
-  mov [presedW], byte 0
+  mov [rocket1 + object.velY], dword 0
   
 _action:
   
-  cmp [presedDown], byte 1
-  jne _nextActionUp
-  add [rocket2 + object.pos + SDL_Rect.y], word 5 
-  cmp [rocket2 + object.pos + SDL_Rect.y], word 432
-  jb _nextActionUp
-  mov [rocket2 + object.pos + SDL_Rect.y], word 432
-  
-_nextActionUp: 
-  cmp [presedUp], byte 1
-  jne _nextActionS
-  sub [rocket2 + object.pos + SDL_Rect.y], word 5 
-  cmp [rocket2 + object.pos + SDL_Rect.y], word 0
-  ja _nextActionS
-  mov [rocket2 + object.pos + SDL_Rect.y], word 0
-  
-_nextActionS: 
-  cmp [presedS], byte 1
-  jne _nextActionW
-  add [rocket1 + object.pos + SDL_Rect.y], word 5 
-  cmp [rocket1 + object.pos + SDL_Rect.y], word 432
-  jb _nextActionW
-  mov [rocket1 + object.pos + SDL_Rect.y], word 432
-  
- _nextActionW:
-  cmp [presedW], byte 1
-  jne _endCheckUpdate
-  sub [rocket1 + object.pos + SDL_Rect.y], word 5 
-  cmp [rocket1 + object.pos + SDL_Rect.y], word 0
-  ja _endCheckUpdate
-  mov [rocket1 + object.pos + SDL_Rect.y], word 0
+
   
 _endCheckUpdate:
   ret
