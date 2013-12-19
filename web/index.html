@@ -9,17 +9,19 @@
                 margin: 0 auto;
                 width: 1000px;
             }
-            
+
             #content{
                 float: left;
                 width: 670px;
             }
-            
+
             #menu{
                 float: left;
                 width: 300px;
             }
         </style>
+        <link rel="stylesheet" href="http://yandex.st/highlightjs/7.5/styles/default.min.css">
+        <script src="http://yandex.st/highlightjs/7.5/highlight.min.js"></script>
     </head>
     <body>
         <div id="center">
@@ -40,7 +42,7 @@
                     Nikita Vaňků (xvanku00)
                     Radim Kratochvíl (xkrato35)
                 </p>
-                
+
                 <a id="nasmgcc"></a>
                 <h1>O NASM a GCC</h1>
                 <p>
@@ -48,6 +50,30 @@
                     nijak těžké, na většině distribucí je zahrnut přímo v baličkovacím
                     systému.
                 </p>
+                <p>
+                    Otázka zůstava při linkování zdrojových kodu a knihoven dohromady.
+                    NASM doporučuje používat program ld, pro zjednodušení je ale možno
+                    použít překladač GCC, tedy jeho linkovací část a soubor Makefile.
+                    Vytvořením jednoho Makefilu si můžeme ušetřit spoustu práce
+                </p>
+                <b>Důležité balíčky:</b>
+                <p>
+                    $sudo yum install nasm gcc
+                </p>
+                <p>
+                    $sudo apt-get nasm gcc
+                </p>
+                <p>
+                    V NASM je definovano macro include, které zkopíruje více souborů
+                    do sebe, využitím tohoto macra můžeme program šikovně rozdělit a
+                    přitom ho míti v celku, jelikož překladač nasm, před přeložením
+                    jednotlivých části všechny soubory sloučí do jednoho.
+                </p>
+                <p>
+                    Z tohoto důvodu Makefile bude vypadat velice jednoduše a defacto
+                    bude obsahovat jeden příkaz pro nasm a jeden pro gcc.
+                </p>
+                
             </div>
             <div id="menu">
                 <ul>
