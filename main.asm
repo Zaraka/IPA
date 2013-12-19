@@ -18,6 +18,11 @@ bits 32
  string imgrocket, "img/rocket.bmp"
  string imgball, "img/ball.bmp"
  
+ presedS db 0
+ presedW db 0
+ presedUp db 0
+ presedDown db 0
+ 
 rocket1:
   istruc object
     at object.pos + SDL_Rect.x, dw 10
@@ -28,10 +33,7 @@ rocket1:
     at object.velY, dd 0
     at object.type, db 1
   iend
-  
-  
 
-  
 rocket2:
   istruc object
     at object.pos + SDL_Rect.x, dw 614
@@ -53,15 +55,7 @@ ball:
     at object.velY, dd 0
     at object.type, db 2
   iend 
-  
-screenRect:
- istruc SDL_Rect
-  at SDL_Rect.x, dw 0
-  at SDL_Rect.y, dw 0
-  at SDL_Rect.w, dw 640
-  at SDL_Rect.h, dw 480
- iend
- 
+   
 event:
   istruc SDL_Event
     at SDL_Event.type, db 0
@@ -95,7 +89,7 @@ main:
   SDL_Error_NULL 
  
   call SDL_WM_SetCaption, windowTitle, 0
-  call SDL_FillRect, [hScreen], screenRect, 1000
+  call SDL_FillRect, [hScreen], 0, 1000
     
    mov DWORD [rocket1 + object.funcInit], initRocket1
    mov DWORD [rocket2 + object.funcInit], initRocket2
@@ -107,24 +101,15 @@ main:
    
   ;jmp _quitLoop
 _mainLoop:
-  call SDL_PollEvent, event
-  cmp eax,byte 0
-  je _noEvents
-  
-  ;posouvani
-  
+  call checkKey
 
   
-  cmp byte [event], byte SDL_QUIT
-  je _quitLoop
-  
-  _noEvents:
-  
+_update:
   call [rocket1 + object.funcUpdate]
   call [rocket2 + object.funcUpdate]
-  call [ball + object.funcUpdate]  
+  call [ball + object.funcUpdate]
   
-  call SDL_FillRect, [hScreen], screenRect, 0
+  call SDL_FillRect, [hScreen], 0, 0
   
   call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
   SDL_Error
@@ -146,60 +131,3 @@ _quitLoop:
   
   ret ;main
 
-initRocket1:	;initRocket()
-  SDL_LoadBMP imgrocket
-  mov DWORD [rocket1 + object.surface], eax
-   
-  mov DWORD [rocket1 + object.funcUpdate], updateRocket1
-  
-  ret  
-  
-initRocket2:	;initRocket()
-  SDL_LoadBMP imgrocket
-  mov DWORD [rocket2 + object.surface], eax
-  
-  mov DWORD [rocket2 + object.funcUpdate], updateRocket2
-  
-  ret
-
-initBall:
-  SDL_LoadBMP imgball
-  mov DWORD [ball + object.surface], eax  
-  
-  mov DWORD [ball + object.funcUpdate], updateBall
-  
-  ret
-  
-updateRocket1:
-  mov eax, [rocket1 + object.pos + SDL_Rect.x]
-  add eax, [rocket1 + object.velX]
-  mov [rocket1 + object.pos + SDL_Rect.x], eax
-  
-  mov eax, [rocket1 + object.pos + SDL_Rect.y]
-  add eax, [rocket1 + object.velY]
-  mov [rocket1 + object.pos + SDL_Rect.y], eax
-
-  ret
-
-updateRocket2:
-  mov eax, [rocket2 + object.pos + SDL_Rect.x]
-  add eax, [rocket2 + object.velX]
-  mov [rocket2 + object.pos + SDL_Rect.x], eax
-  
-  mov eax, [rocket2 + object.pos + SDL_Rect.y]
-  add eax, [rocket2 + object.velY]
-  mov [rocket2 + object.pos + SDL_Rect.y], eax
-
-  ret
-  
-updateBall:
-
-  mov eax, [ball + object.pos + SDL_Rect.x]
-  add eax, [ball + object.velX]
-  mov [ball + object.pos + SDL_Rect.x], eax
-  
-  mov eax, [ball + object.pos + SDL_Rect.y]
-  add eax, [ball + object.velY]
-  mov [ball + object.pos + SDL_Rect.y], eax
-
-  ret
