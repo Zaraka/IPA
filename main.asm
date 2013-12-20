@@ -161,7 +161,8 @@ main:
    
   ;jmp _quitLoop
 _mainLoop:
-  call checkKey
+  jmp checkKey
+_endCheckUpdate:
 
   call collisionDetection
 
@@ -190,16 +191,15 @@ _update:
   call SDL_Flip, [hScreen],0,0,0,0
   ;call SDL_UpdateRect, [hScreen],0,0,0,0
 
-
   jmp _mainLoop
 _quitLoop:
+  call printf, quitText
+  
   ;----------------DESTROY OBJECT-------------
   call [rocket1 + object.funcDestroy]
   call [rocket2 + object.funcDestroy]
   call [ball + object.funcDestroy]
   call destroyGlobals
-  
-  call printf, quitText
   
   call SDL_Quit
   
