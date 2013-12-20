@@ -221,6 +221,8 @@ typedef struct SDL_Surface {
                     <li><b>SDL_FillRect</b> - Vyplnění obdelníku v Surface určitou
                         barvou.</li>
                     <li><b>SDL_PollEvent</b> - Vytáhnutí události z fronty události.</li>
+                    <li><b>SDL_GetError</b> - Odchytnutí poslední chyby (pokud nějaká nastala).</li>
+                    <li><b>SDL_Delay</b> - Uspání aplikace na stanovený počet milisekund.</li>
                 </ul>
                 <b>Integrace knihovny SDL do NASM</b>
                 <p>
@@ -234,6 +236,51 @@ typedef struct SDL_Surface {
                     řešeny pomocí makre, makra které jsme použili my jsme přepsali,
                     ale mnohe jiné jistě budou chybět.
                 </i></p>
+                <b>Jakým způsobem se přepisovala knihovna</b>
+                <p>
+                    Při přepisování se mi velice vyplatilo dodržet jakýsá Code Style.<br/>
+                    Na každý Header soubor jsem vytvořila .Inc soubor. Z důvodu přehlednosti
+                    jsou po sobě nadefinovány tyto věci.
+                </p>
+                <ul>
+                    <li>Inklude dalších souborů</li>
+                    <li>Definice konstant</li>
+                    <li>Definice funkcí</li>
+                    <li>Definice struktur, které jsou mnohdy dlouhé a nepřehledné.</li>
+                </ul>
+                <p>
+                    Na mnoha místech se stalo že ve struktuře je nadefinovaná kopie jiné struktury.
+                    Naštěstí NASM při každé definici struktury vytvoří také jeji suffix _size, který
+                    obsahuje počet bytů velikosti struktury.
+                </p>
+                <p>
+                    Předpokládejme tedy že máme definici struktruy SDL_Rect, potom její suffix
+                    SDL_Rect_size obsahuje velikost SDL_Rect a toho můžeme využít následovně.
+                </p>
+                <pre><code class="avrasm">
+  struc SDL_Surface
+    .flags: resd 1 ;uint32
+    .format: resd 1 ;*SDL_PixelFormat
+    .w: resd 1 ;int
+    .h: resd 1 ;int
+    .pitch: resw 1 ;uint16
+    .pixels: resd 1 ;void*
+    .offset: resd 1 ;int
+    
+    .private_hwdata: resd 1 ;struct private_hwdata*
+    
+    .clip_rect: resb SDL_Rect_size
+    
+    .unused1: resd 1 ;uint32
+    .locked: resd 1 ;uint32
+    
+    .map: resd 1 ;struct SDL_BlitMap*
+    
+    .format_version: resd 1 ;unsigned int
+    
+    .refcount: resd 1 ;int
+  endstruc
+</code></pre>
                 <a id="engine"></a>
                 <h1>Herní Engine</h1>
                 <p>
@@ -255,6 +302,39 @@ typedef struct SDL_Surface {
                     <li>Aktualizace všech herních, neherních objektů</li>
                     <li>Překreslení obrazovky, všech objektů</li>
                 </ul>
+                <pre><code class="avrasm">
+_mainLoop:
+  jmp checkKey
+_endCheckUpdate:
+
+
+
+_update:
+;UPDATE LOGIC
+  call [rocket1 + object.funcUpdate]
+  call [rocket2 + object.funcUpdate]
+  call [ball + object.funcUpdate]
+  call [counter1 + object.funcUpdate]
+  call [counter2 + object.funcUpdate]
+  
+;RENDERING
+  call SDL_FillRect, [hScreen], 0, 0 ;draw black first
+  call [rocket1 + object.funcDraw]
+  call [rocket2 + object.funcDraw]
+  call [ball + object.funcDraw]
+  ;counter will be at top
+  call [counter1 + object.funcDraw]
+  call [counter2 + object.funcDraw]
+    
+  
+  
+  call SDL_Delay, 16
+  call SDL_Flip, [hScreen],0,0,0,0
+  ;call SDL_UpdateRect, [hScreen],0,0,0,0
+
+  jmp _mainLoop
+_quitLoop:  
+</code></pre>
                 <p>
                     SDL všechny události odchytává do fronty, je pouze na programátorovi
                     jak tuto frontu obslouží. V našem programu postupně všechny události
@@ -266,8 +346,13 @@ typedef struct SDL_Surface {
                     měl zareagovat na nějaký signál, musí provést svou herní logiku.
                 </p>
                 <p>
-                    Posledním bodem je překreslení celé scény. V našem případě vyměnění
+                    Dalším bodem je překreslení celé scény. V našem případě vyměnění
                     Bufferů a vykreslení postupně všech objektů na scénu.
+                </p>
+                <p>
+                    Nakonec je velice důležité nechat nějaký čas procesoru pro ostatní
+                    aplikace, toto se provádí pomocí funkce SDL_Delay, kde číselný parametr
+                    znázorňuje počet milisekund, které má aplikace čekat, než se opět probudí.
                 </p>
 
                 <a id="demo"></a>
@@ -280,6 +365,11 @@ typedef struct SDL_Surface {
                     přesouvat k jednomu z hráčů. Cílem hráče je míček pádlem odrazit
                     a zabránit míčku aby se dostalo do prostoru za jeho pádlem.
                 </p>
+                <img src="screen.png" alt="screenshot">
+                <p>
+                    Hra je ovládána dvěma hráči, Pravý hráč používá pro své padlo šipky
+                    nahorů a dolů. Levý hráč používá klávesy W a S.
+                </p>
                 <b>Adresářová struktura celého projektu</b>
                 <ul>
                     <li>engine - Obsahuje include soubory herního enginu.</li>
@@ -287,6 +377,10 @@ typedef struct SDL_Surface {
                     <li>img - Obsahuje obrázky herní grafiky.</li>
                     <li>web - Obsahuje tuto dokumentaci</li>
                 </ul>
+                <p>
+                    Po dosáhnutí skore 10 kteréhokoliv z hráčů se do konzole vypíše vítězný text
+                    a hra se restartuje.
+                </p>
                 <b>Struktura object a ukazatele na funkce</b>
                 <p>
                     Pro naše potřeby jsme vytvořili strukturu object, která reprezentuje
@@ -332,6 +426,7 @@ typedef struct SDL_Surface {
                     Jedním z problémů je také nešťastná práce s pamětí, pokud kdkekoliv
                     v programu špatně opravíte zásobník po volání funkci. Vytvoříte
                     chybu SIGSEGV, která se s vámi veze až do konce programu.
+                    Zde opět velice pomohl nástroj valgrind.
                 </p>
                 <a id="sources"></a>
                 <h1>Zdroje</h1>

@@ -172,9 +172,9 @@ _update:
   
 ;RENDERING
   call SDL_FillRect, [hScreen], 0, 0 ;draw black first
+  call [ball + object.funcDraw]
   call [rocket1 + object.funcDraw]
   call [rocket2 + object.funcDraw]
-  call [ball + object.funcDraw]
   ;counter will be at top
   call [counter1 + object.funcDraw]
   call [counter2 + object.funcDraw]
