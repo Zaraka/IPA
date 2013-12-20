@@ -45,7 +45,7 @@
                 </p>
 
                 <a id="nasmgcc"></a>
-                <h1>O NASM a GCC</h1>
+                <h1>O NASM a GCC a IDE</h1>
                 <p>
                     Zprovoznění překladače nasm pod operačním systémem Linux není
                     nijak těžké, na většině distribucí je zahrnut přímo v baličkovacím
@@ -106,6 +106,22 @@ clean:
                     tedy hledat 32bitové knihovny. Na náš projekt nám stačily knihovny
                     SDL a Standart C Libraries.
                 </p>
+                <b>Vývojové prostředí</b>
+                <p>
+                    Přemýšleli jsem také, které vývojové prostředí použít pro psáni
+                    aplikací v assembleru. Měli jsme jednoduché požadavky.
+                </p>
+                <ul>
+                    <li>Zvýrazňovač syntaxe pro NASM</li>
+                    <li>Integrace terminálu</li>
+                    <li>Jednoduchá správa projektu</li>
+                    <li>Našeptávač, vyhledávání pomocí regex apod.</li>
+                </ul>
+                <p>
+                    Všechny naše potřeby splnil Textový editor Kate, který se
+                    po instalací pluginů jako Multiline Tab Bar, Terminal tool view,
+                    Project plugin stává neuvěřitelně silným nástrojem.
+                </p>
                 <a id="sdl"></a>
                 <h1>O SDL</h1>
                 <p>
@@ -126,17 +142,93 @@ clean:
                 <p>
                     $sudo apt-get SDL.i386
                 </p>
+                <b>Dokumentace</b>
+                <p>
+                    <a href="http://www.libsdl.org/release/SDL-1.2.15/docs/html/">Dokumentace knihovny SDL 1.2</a>
+                </p>
+                <b>Vykreslování v SDL</b>
+                <p>
+                    SDL definuje obraz/vrstvu jako Surface. Surface je obdelník, která obsahuje
+                    v sobě soubor pixelů, formát jejich barev. Surface je zpravidla uložen v paměti
+                    RAM. Zde je asi největší zpomalení, jelikož při vykreslování se musí kopírovat
+                    z paměti RAM do paměti grafické karty.
+                </p>
+                <b>Definice struktury SDL_Surface</b>
+                <pre><code>
+typedef struct SDL_Surface {
+	Uint32 flags;				/**< Read-only */
+	SDL_PixelFormat *format;		/**< Read-only */
+	int w, h;				/**< Read-only */
+	Uint16 pitch;				/**< Read-only */
+	void *pixels;				/**< Read-write */
+	int offset;				/**< Private */
+
+	/** Hardware-specific surface info */
+	struct private_hwdata *hwdata;
+
+	/** clipping information */
+	SDL_Rect clip_rect;			/**< Read-only */
+	Uint32 unused1;				/**< for binary compatibility */
+
+	/** Allow recursive locks */
+	Uint32 locked;				/**< Private */
+
+	/** info for fast blit mapping to other surfaces */
+	struct SDL_BlitMap *map;		/**< Private */
+
+	/** format version, bumped at every change to invalidate blit maps */
+	unsigned int format_version;		/**< Private */
+
+	/** Reference count -- used when freeing surface */
+	int refcount;				/**< Read-mostly */
+} SDL_Surface;
+</code></pre>
+                <p>
+                    Vytvoření okna v SDL vytvoří Surface obrazovky, ve kterém je uložena
+                    vrstva která se bude vykreslovat. Vykreslování probíhá kopirováním
+                    dalších Surface struktur do hlavního Surface obrazovky.
+                </p>
+                <p>
+                    Při vykreslení je možné využít technologie Double Bufferingu. Tedy mít
+                    vykreslovací plochu 2x. Jedna z nich je aktualně zobrazena uživateli
+                    a druhá funguje jako zásobník do kterého se právě vykresluje. Po
+                    dokončení vykreslování se tyto dvě plochy "překlopí" a proces se 
+                    opakuje. Tímto způsobem můžeme vcelku jednoduše zamezit "Problikavání
+                    obrazu".
+                </p>
+                <b>Důležité funkce</b>
+                <p>
+                    Kompletní seznam funkcí a jejich vysvětlení je možno nalézt
+                    na online dokumentaci knihovny SDL.
+                </p>
+                <ul>
+                    <li><b>SDL_Init</b> - Základní funkce, inicializuje SDL a jeho
+                        sybsystémy, je tedy možno inicializovat pouze ty funkce, které
+                        programátor využije.</li>
+                    <li><b>SDL_SetVideoMode</b> - Vytvoří okno a vrátí je.</li>
+                    <li><b>SDL_LoadBMP</b> - Makro, které načte BMP soubor do paměti
+                        a vytvoří z něho Surface.</li>
+                    <li><b>SDL_BlitSurface</b> - Funkce na překopírování jednoho
+                        Surface do druhého. Tato funkce je v podstatě makro, 
+                        které nejdříve volá funkci SDL_UpperBlit, která následně
+                        zavolá funkci SDL_LowerBlit, pro použití v NASM nám stačí
+                        volat funkci SDL_UpperBlit</li>
+                    <li><b>SDL_FillRect</b> - Vyplnění obdelníku v Surface určitou
+                        barvou.</li>
+                    <li><b>SDL_PollEvent</b> - Vytáhnutí události z fronty události.</li>
+                </ul>
+                <b>Integrace knihovny SDL do NASM</b>
                 <p>
                     SDL obsahuje všechny potřebné nástroje na vytvoření herního enginu.
                     Jeden z cílů projektu bylo vytvořit include soubory, které obsahují
                     definice struktur, konstant a funkcí celé knihovny. Tyto include soubory
                     se mohou využít v dalších projektech.
                 </p>
-                <p>
+                <p><i>
                     Pozn. Né všechny funkce byly otestované, některé funkce v SDL jsou
                     řešeny pomocí make, makra které jsme použili my jsme přepsali, ovšem nejsou
                     kompletní.
-                </p>
+                </i></p>
                 <a id="engine"></a>
                 <h1>Herní Engine</h1>
                 <p>
@@ -168,7 +260,11 @@ clean:
                     Poté je potřeba všechny objekty aktualizovat. Pokud některý objekt
                     měl zareagovat na nějaký signál, musí provést svou herní logiku.
                 </p>
-                
+                <p>
+                    Posledním bodem je překreslení celé scény. V našem případě vyměnění
+                    Bufferů a vykreslení postupně všech objektů na scénu.
+                </p>
+
                 <a id="demo"></a>
                 <h1>Demo aplikace</h1>
                 <p>
@@ -179,7 +275,34 @@ clean:
                     přesouvat k jednomu z hráčů. Cílem hráče je míček pádlem odrazit
                     a zabránit míčku aby se dostalo do prostoru za jeho pádlem.
                 </p>
-                
+                <b>Adresářová struktura celého projektu</b>
+                <ul>
+                    <li>engine - Obsahuje include soubory herního enginu.</li>
+                    <li>lib - Obsahuje include soubory knihovny SDL, libc a general makra.</li>
+                    <li>img - Obsahuje obrázky herní grafiky.</li>
+                    <li>web - Obsahuje tuto dokumentaci</li>
+                </ul>
+                <b>Struktura object a ukazatele na funkce</b>
+                <p>
+                    Pro naše potřeby jsme vytvořili strukturu object, která reprezentuje
+                    všechny herní objekty.
+                </p>
+                <b>Definice struktury object</b>
+                <pre><code>
+  struc object
+    .pos: resb SDL_Rect_size
+    .velX: resd 1 
+    .velY: resd 1
+    .funcDraw: resd 1 ;void*
+    .funcUpdate: resd 1 ;void*
+    .funcInit: resd 1 ;void* this function should be called first!
+    .funcDestroy: resd 1 ;void* this function should be called last
+    .type: resb 1 ;byte enum
+    .surface: resd 1 ;SDL_Surface*
+    .data: resd 1 ;void*
+  endstruc
+</code></pre>
+
                 <a id="outro"></a>
                 <h1>Závěrem</h1>
                 <p>
@@ -197,18 +320,23 @@ clean:
                     Dobrým pomocníkem (a mnohdy i jediným) se ukázala oficialní dokumentace.
                     Která nejen obsahuje soupis instrukcí, ale také doporučené techniky.
                 </p>
+                <p>
+                    Jedním z problémů je také nešťastná práce s pamětí, pokud kdkekoliv
+                    v programu špatně opravíte zásobník po volání funkci. Vytvoříte
+                    chybu SIGSEGV, která se s vámi veze až do konce programu.
+                </p>
                 <a id="sources"></a>
                 <h1>Zdroje</h1>
-                
+
             </div>
             <div id="menu">
                 <ul>
-                    <li><a href="intro">Úvod</a></li>
-                    <li><a href="nasmgcc">O NASM a GCC</a></li>
-                    <li><a href="gcc">O SDL</a></li>
-                    <li><a href="engine">Herní Engine</a></li>
-                    <li><a href="demo">Demo aplikace</a></li>
-                    <li><a href="outro">Závěrem</a></li>
+                    <li><a href="#intro">Úvod</a></li>
+                    <li><a href="#nasmgcc">O NASM a GCC a IDE</a></li>
+                    <li><a href="#gcc">O SDL</a></li>
+                    <li><a href="#engine">Herní Engine</a></li>
+                    <li><a href="#demo">Demo aplikace</a></li>
+                    <li><a href="#outro">Závěrem</a></li>
                 </ul>
             </div>
         </div>
