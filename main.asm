@@ -163,27 +163,23 @@ _endCheckUpdate:
 
 
 _update:
+;UPDATE LOGIC
   call [rocket1 + object.funcUpdate]
   call [rocket2 + object.funcUpdate]
   call [ball + object.funcUpdate]
   call [counter1 + object.funcUpdate]
   call [counter2 + object.funcUpdate]
   
-  call SDL_FillRect, [hScreen], 0, 0
+;RENDERING
+  call SDL_FillRect, [hScreen], 0, 0 ;draw black first
+  call [rocket1 + object.funcDraw]
+  call [rocket2 + object.funcDraw]
+  call [ball + object.funcDraw]
+  ;counter will be at top
+  call [counter1 + object.funcDraw]
+  call [counter2 + object.funcDraw]
+    
   
-  ;TODO move this to draw functions
-  call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
-  SDL_Error
-  call SDL_UpperBlit, [rocket2 + object.surface], 0, [hScreen], rocket2 + object.pos
-  SDL_Error
-  call SDL_UpperBlit, [ball + object.surface], 0, [hScreen], ball + object.pos
-  SDL_Error  
-  call SDL_UpperBlit, [ball + object.surface], 0, [hScreen], ball + object.pos
-  SDL_Error  
-  call SDL_UpperBlit, [counter1 + object.surface], 0, [hScreen], counter1 + object.pos
-  SDL_Error  
-  call SDL_UpperBlit, [counter2 + object.surface], 0, [hScreen], counter2 + object.pos
-  SDL_Error  
   
   call SDL_Delay, 16
   call SDL_Flip, [hScreen],0,0,0,0

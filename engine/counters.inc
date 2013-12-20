@@ -5,8 +5,15 @@ initCounter1:
   mov [counter1 + object.data], byte 0
 
   mov DWORD [counter1 + object.funcUpdate], updateCounter1 
+  
+  mov DWORD [counter1 + object.funcDraw], drawCounter1 
   ret
 
+drawCounter1:
+  call SDL_UpperBlit, [counter1 + object.surface], 0, [hScreen], counter1 + object.pos
+  SDL_Error  
+  ret
+  
 initCounter2:
   mov eax, [surfNum0]
   mov DWORD [counter2 + object.surface], eax
@@ -14,8 +21,14 @@ initCounter2:
   mov [counter2 + object.data], byte 0
   
   mov DWORD [counter2 + object.funcUpdate], updateCounter2
+  
+  mov DWORD [counter2 + object.funcDraw], drawCounter2 
   ret
   
+drawCounter2:
+  call SDL_UpperBlit, [counter2 + object.surface], 0, [hScreen], counter2 + object.pos
+  SDL_Error  
+  ret
   
 
 updateCounter1:

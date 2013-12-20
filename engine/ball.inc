@@ -6,6 +6,12 @@ initBall:
   
   mov DWORD [ball + object.funcDestroy], destroyBall
   
+  mov DWORD [ball + object.funcDraw], drawBall
+  ret
+    
+drawBall:
+  call SDL_UpperBlit, [ball + object.surface], 0, [hScreen], ball + object.pos
+  SDL_Error
   ret
     
 destroyBall:

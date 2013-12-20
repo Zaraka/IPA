@@ -6,7 +6,13 @@ initRocket1:	;initRocket()
   
   mov DWORD [rocket1 + object.funcDestroy], destroyRocket1
   
+  mov DWORD [rocket1 + object.funcDraw], drawRocket1
   ret  
+  
+drawRocket1:
+  call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
+  SDL_Error
+  ret
   
 initRocket2:	;initRocket()
   SDL_LoadBMP imgrocket
@@ -16,6 +22,12 @@ initRocket2:	;initRocket()
   
   mov DWORD [rocket2 + object.funcDestroy], destroyRocket2
   
+  mov DWORD [rocket2 + object.funcDraw], drawRocket2
+  ret
+
+drawRocket2:
+  call SDL_UpperBlit, [rocket2 + object.surface], 0, [hScreen], rocket2 + object.pos
+  SDL_Error
   ret
   
 destroyRocket1:
