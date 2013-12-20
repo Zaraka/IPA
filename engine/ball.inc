@@ -115,8 +115,8 @@ _ballNoHitTop:
   cmp bx, 0
   ja _ballNoHitLeft
   
-  add [counter1 + object.data], byte 1
-  cmp [counter1 + object.data], byte 10
+  add [counter2 + object.data], byte 1
+  cmp [counter2 + object.data], byte 10
   jne _noReset2
   call printf, victoryPlayer2
   mov [counter1 + object.data], byte 0
@@ -136,8 +136,8 @@ _ballNoHitLeft:
   cmp bx, 640
   jb _ballNoHitRight
   
-  add [counter2 + object.data], byte 1
-  cmp [counter2 + object.data], byte 10
+  add [counter1 + object.data], byte 1
+  cmp [counter1 + object.data], byte 10
   jne _noReset1
   call printf, victoryPlayer1
   mov [counter1 + object.data], byte 0
