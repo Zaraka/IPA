@@ -25,6 +25,8 @@ bits 32
  string number7, "img/seven.bmp"
  string number8, "img/eight.bmp"
  string number9, "img/nine.bmp"
+ string victoryPlayer1, "Player 1 has win the match!", 10
+ string victoryPlayer2, "Player 2 has win the match!", 10
   
   string intString, " %d ", 10
  
@@ -39,12 +41,6 @@ bits 32
   surfNum7: dd 0 
   surfNum8: dd 0
   surfNum9: dd 0
-  
-scoreG:
-  istruc score
-    at score.player1, db 0
-    at score.player2, db 0
-  iend
 
 counter1:
   istruc object
@@ -55,7 +51,7 @@ counter1:
     at object.velX, dd 0
     at object.velY, dd 0
     at object.type, db OBJECT_COUNTER
-    at object.data, dd scoreG
+    at object.data, db 0
   iend
   
 counter2:
@@ -67,7 +63,7 @@ counter2:
     at object.velX, dd 0
     at object.velY, dd 0
     at object.type, db OBJECT_COUNTER
-    at object.data, dd scoreG
+    at object.data, db 0
   iend
  
 rocket1:
@@ -170,6 +166,8 @@ _update:
   call [rocket1 + object.funcUpdate]
   call [rocket2 + object.funcUpdate]
   call [ball + object.funcUpdate]
+  call [counter1 + object.funcUpdate]
+  call [counter2 + object.funcUpdate]
   
   call SDL_FillRect, [hScreen], 0, 0
   
@@ -192,8 +190,7 @@ _update:
   ;call SDL_UpdateRect, [hScreen],0,0,0,0
 
   jmp _mainLoop
-_quitLoop:
-  call printf, quitText
+_quitLoop:  
   
   ;----------------DESTROY OBJECT-------------
   call [rocket1 + object.funcDestroy]
@@ -202,6 +199,8 @@ _quitLoop:
   call destroyGlobals
   
   call SDL_Quit
+  
+  call printf, quitText
   
   ret ;main
 
