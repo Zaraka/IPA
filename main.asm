@@ -200,7 +200,7 @@ _quitLoop:
   
   call printf, quitText
   
-  scall SDL_Quit
+  call SDL_Quit
   
   call printf, quitText
   
