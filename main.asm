@@ -25,7 +25,9 @@ bits 32
  string number7, "img/seven.bmp"
  string number8, "img/eight.bmp"
  string number9, "img/nine.bmp"
-
+  
+  string floatString, " %f ", 10
+ 
  ;This is not pretty, consider making it more pretty
   surfNum0: dd 0
   surfNum1: dd 0
@@ -118,6 +120,13 @@ event:
     at SDL_Event.user, db 0
     at SDL_Event.sysqm, db 0
   iend
+ 
+ velocity dd 0
+ angle dd 0
+ touchY dd 0
+ constant2 dd 2
+ constant16 dd 16
+ 
  
  
 [SECTION .bss]
