@@ -47,7 +47,7 @@ ball:
     at object.pos + SDL_Rect.w, dw 16
     at object.pos + SDL_Rect.h, dw 16
     at object.velX, dd 3
-    at object.velY, dd 0
+    at object.velY, dd -1
     at object.type, db 2
   iend 
    
@@ -99,10 +99,7 @@ _mainLoop:
   call checkKey
 
   call collisionDetection
-  
 
-
-  
 _update:
   call [rocket1 + object.funcUpdate]
   call [rocket2 + object.funcUpdate]

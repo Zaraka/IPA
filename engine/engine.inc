@@ -181,6 +181,22 @@ _xIsOnrocket2:
   mov [ball + object.velX], DWORD 3
 _xIsOnrocket1: 
 
+  mov bx, [ball + object.pos + SDL_Rect.y]
+  cmp bx, 464
+  jb _ballNoHitDown
+  mov ebx, 0
+  sub ebx, [ball + object.velY]
+  mov [ball + object.velY], ebx
+_ballNoHitDown: 
+
+  mov bx, [ball + object.pos + SDL_Rect.y]
+  cmp bx, 0
+  ja _ballNoHitTop
+  mov ebx, 0
+  sub ebx, [ball + object.velY]
+  mov [ball + object.velY], ebx
+_ballNoHitTop: 
+
   ret
   
 %endif
