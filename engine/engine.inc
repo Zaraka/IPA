@@ -28,7 +28,7 @@
   
 initGlobals:
   SDL_LoadBMP number0
-  mov DWORD [surfNum0], eax
+  mov [surfNum0], eax
   SDL_LoadBMP number1
   mov DWORD [surfNum1], eax
   SDL_LoadBMP number2
@@ -51,6 +51,7 @@ initGlobals:
   
 destroyGlobals:
   call SDL_FreeSurface, [surfNum0]
+  mov [surfNum0], dword 0
   call SDL_FreeSurface, [surfNum1]
   call SDL_FreeSurface, [surfNum2]
   call SDL_FreeSurface, [surfNum3]
@@ -221,10 +222,7 @@ _pullNextW:
   
 _action:
   
-
-  
-_endCheckUpdate:
-  ret
+  jmp _endCheckUpdate
 
 collisionDetection:
   mov bx, [ball + object.pos + SDL_Rect.x]
