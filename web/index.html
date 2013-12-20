@@ -151,6 +151,35 @@ clean:
                 <p>
                     <a href="http://www.libsdl.org/release/SDL-1.2.15/docs/html/">Dokumentace knihovny SDL 1.2</a>
                 </p>
+                <b>CDECL</b>
+                <p>
+                    SDL stejně jako standartní C knihovny používají cdecl konvenci pro volání funkcí.
+                    Z toho důvodu jsme upravili makro call.
+                </p>
+                <pre><code class="avrasm">
+%macro call 1-*
+    %if %0 > 1
+        %rep %0-1
+            %rotate -1
+            push dword %1
+        %endrep
+        %rotate -1
+    %endif
+    call %1
+    %if %0 > 1
+        mov ebx, eax
+        mov eax, dword 4
+        mov ecx, dword %0 - 1
+        mul ecx
+        add esp, eax
+        mov eax, ebx
+    %endif
+%endmacro
+</code></pre>    
+                <p>
+                    Makro sice rozbije téměř všechny registry, které má k dispozici,
+                    ale kod se redukoval o mnoho zbytečných a duplikovaných řádků.
+                </p>
                 <b>Vykreslování v SDL</b>
                 <p>
                     SDL definuje obraz/vrstvu jako Surface. Surface je obdelník, která obsahuje
@@ -233,12 +262,12 @@ typedef struct SDL_Surface {
                 </p>
                 <p><i>
                     Pozn. Né všechny funkce byly otestované, některé funkce v SDL jsou
-                    řešeny pomocí makre, makra které jsme použili my jsme přepsali,
+                    řešeny pomocí maker, makra které jsme použili my jsme přepsali,
                     ale mnohe jiné jistě budou chybět.
                 </i></p>
                 <b>Jakým způsobem se přepisovala knihovna</b>
                 <p>
-                    Při přepisování se mi velice vyplatilo dodržet jakýsá Code Style.<br/>
+                    Při přepisování se mi velice vyplatilo dodržet Code Style.<br/>
                     Na každý Header soubor jsem vytvořila .Inc soubor. Z důvodu přehlednosti
                     jsou po sobě nadefinovány tyto věci.
                 </p>
@@ -361,7 +390,7 @@ _quitLoop:
                     Z důvodu časové tísně jsme se rozhodli implementovat jednoduchou
                     hru Pong. Hra obsahuje tři hlavní herní objekty, dvě pádla a jeden
                     míč. Každé z padel je na jedné straně a jsou ovládány hráči. Mohou
-                    se pohybovat nahoru či dolů. Míček se na začátku hry náhodně začne
+                    se pohybovat nahoru či dolů. Míček se na začátku hry začne
                     přesouvat k jednomu z hráčů. Cílem hráče je míček pádlem odrazit
                     a zabránit míčku aby se dostalo do prostoru za jeho pádlem.
                 </p>
@@ -401,7 +430,7 @@ _quitLoop:
     .funcDestroy: resd 1 ;void* this function should be called last
     .type: resb 1 ;byte enum
     .surface: resd 1 ;SDL_Surface*
-    .data: resd 1 ;void*
+    .data: resb 1
   endstruc
 </code></pre>
 
