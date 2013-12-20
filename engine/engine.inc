@@ -53,14 +53,23 @@ destroyGlobals:
   call SDL_FreeSurface, [surfNum0]
   mov [surfNum0], dword 0
   call SDL_FreeSurface, [surfNum1]
+  mov [surfNum1], dword 0
   call SDL_FreeSurface, [surfNum2]
+  mov [surfNum2], dword 0
   call SDL_FreeSurface, [surfNum3]
+  mov [surfNum3], dword 0
   call SDL_FreeSurface, [surfNum4]
+  mov [surfNum4], dword 0
   call SDL_FreeSurface, [surfNum5]
+  mov [surfNum5], dword 0
   call SDL_FreeSurface, [surfNum6]
+  mov [surfNum6], dword 0
   call SDL_FreeSurface, [surfNum7]
+  mov [surfNum7], dword 0
   call SDL_FreeSurface, [surfNum8]
+  mov [surfNum8], dword 0
   call SDL_FreeSurface, [surfNum9]
+  mov [surfNum9], dword 0
   ret
   
 initCounter1:

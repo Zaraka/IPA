@@ -66,7 +66,10 @@
  %endmacro
  
  %macro SDL_SaveBMP 1
- 
+  call SDL_RWFromFile, %1, _rb
+  SDL_Error_NULL
+  call SDL_SaveBMP_RW, eax, dword 1
+  SDL_Error_NULL
  %endmacro 
  
  extern SDL_SetColorKey

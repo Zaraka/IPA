@@ -98,7 +98,8 @@ clean:
                     NASM překladač potřebuje vědět pro jakou architekturu má
                     zdrojový kod zkompilovat. Pro náš projekt jsme si vybrali
                     32bit. Proto tedy přepínač elf32. Přepínač -g umožňuje binární
-                    soubor debugovat v programu gdb.
+                    soubor debugovat v programu gdb či valgrind, což nám výrazně
+                    pomohlo při hledání neuvolněné paměti a jiných chyb.
                 </p>
                 <p>
                     Pomocí gcc poté slinkujeme program do binárního souboru.
@@ -207,7 +208,7 @@ typedef struct SDL_Surface {
                         programátor využije.</li>
                     <li><b>SDL_SetVideoMode</b> - Vytvoří okno a vrátí je.</li>
                     <li><b>SDL_LoadBMP</b> - Makro, které načte BMP soubor do paměti
-                        a vytvoří z něho Surface.</li>
+                        a vytvoří z něho Surface. Makro je přepsáno i v include souborech.</li>
                     <li><b>SDL_BlitSurface</b> - Funkce na překopírování jednoho
                         Surface do druhého. Tato funkce je v podstatě makro, 
                         které nejdříve volá funkci SDL_UpperBlit, která následně
@@ -226,8 +227,8 @@ typedef struct SDL_Surface {
                 </p>
                 <p><i>
                     Pozn. Né všechny funkce byly otestované, některé funkce v SDL jsou
-                    řešeny pomocí make, makra které jsme použili my jsme přepsali, ovšem nejsou
-                    kompletní.
+                    řešeny pomocí makre, makra které jsme použili my jsme přepsali,
+                    ale mnohe jiné jistě budou chybět.
                 </i></p>
                 <a id="engine"></a>
                 <h1>Herní Engine</h1>
@@ -285,7 +286,10 @@ typedef struct SDL_Surface {
                 <b>Struktura object a ukazatele na funkce</b>
                 <p>
                     Pro naše potřeby jsme vytvořili strukturu object, která reprezentuje
-                    všechny herní objekty.
+                    herní objekty. Zde jsme využili ukazatelů na funkci. Objekt má své
+                    funkce Init, Update, Draw a Destroy. Funkce Init obsahuje kod pro
+                    vytvoření objektu, funkce Update, Draw se volají v herní smyčce
+                    a funkce Destroy se zavolá při ukončení programu.
                 </p>
                 <b>Definice struktury object</b>
                 <pre><code>
@@ -304,7 +308,7 @@ typedef struct SDL_Surface {
 </code></pre>
 
                 <a id="outro"></a>
-                <h1>Závěrem</h1>
+                <h1>Závěrem a co se nepovedlo</h1>
                 <p>
                     Projekt utrpěl obzvlášť nedostatkem času, IFJ a INP se nakonec
                     ukázalo jako mnohem náročnější než jsme zpočátku předpokládali.
@@ -327,7 +331,11 @@ typedef struct SDL_Surface {
                 </p>
                 <a id="sources"></a>
                 <h1>Zdroje</h1>
-
+                <ul>
+                    <li>Knihovna SDL - <a href="http://www.libsdl.org">http://www.libsdl.org</a></li>
+                    <li>SDL Manuál - <a href="http://www.libsdl.org/release/SDL-1.2.15/docs/">http://www.libsdl.org/release/SDL-1.2.15/docs/</a></li>
+                    <li>NASM manual - <a href="http://www.nasm.us/doc/">http://www.nasm.us/doc/</a></li>
+                </ul>
             </div>
             <div id="menu">
                 <ul>

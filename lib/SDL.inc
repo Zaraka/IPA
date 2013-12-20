@@ -18,6 +18,9 @@
 ;general library
 %include 'lib/general.inc'
 
+;C library
+%include 'lib/libc.inc'
+
 ;SDL headers
 %include 'lib/SDL_event.inc'
 %include 'lib/SDL_video.inc'
@@ -27,6 +30,9 @@
 ;%include 'lib/SDL_endian.inc'
 %include 'lib/SDL_audio.inc'
 %include 'lib/SDL_cpuinfo.inc'
+%include 'lib/SDL_thread.inc'
+%include 'lib/SDL_mutex.inc'
+
 
 
 ;SDL Init  -----------------------------------------------------
@@ -75,11 +81,6 @@
   extern SDL_LoadObject
   extern SDL_LoadFunction
   extern SDL_UnloadObject
- 
- 
-  
-  ;libc functions
-  extern printf
   
   ;some really good strings
   string _newline, 10
