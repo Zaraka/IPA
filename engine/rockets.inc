@@ -36,14 +36,14 @@ updateRocket1:
   add eax, [rocket1 + object.velY]
   mov [rocket1 + object.pos + SDL_Rect.y], eax
   cmp [rocket1 + object.pos + SDL_Rect.y], word 432
-  jb _endUpdateRocket1
+  jb updateRocket1.endUpdateRocket1
   mov [rocket1 + object.pos + SDL_Rect.y], word 432
-_endUpdateRocket1:
+.endUpdateRocket1:
   cmp [rocket1 + object.pos + SDL_Rect.y], word 5
-  ja _endUpdateRocket1Next
+  ja updateRocket1.endUpdateRocket1Next
   mov [rocket1 + object.pos + SDL_Rect.y], word 5
 
-_endUpdateRocket1Next:  
+.endUpdateRocket1Next:  
   ret
 
 updateRocket2:
@@ -55,12 +55,12 @@ updateRocket2:
   add eax, [rocket2 + object.velY]
   mov [rocket2 + object.pos + SDL_Rect.y], eax
   cmp [rocket2 + object.pos + SDL_Rect.y], word 432
-  jb _endUpdateRocket2
+  jb updateRocket2.endUpdateRocket2
   mov [rocket2 + object.pos + SDL_Rect.y], word 432
-_endUpdateRocket2:
+.endUpdateRocket2:
   cmp [rocket2 + object.pos + SDL_Rect.y], word 5
-  ja _endUpdateRocket2Next
+  ja updateRocket2.endUpdateRocket2Next
   mov [rocket2 + object.pos + SDL_Rect.y], word 5
-_endUpdateRocket2Next:  
+.endUpdateRocket2Next:  
   
   ret
