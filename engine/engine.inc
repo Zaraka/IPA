@@ -8,17 +8,58 @@
     .velY: resd 1
     .funcDraw: resd 1 ;void*
     .funcUpdate: resd 1 ;void*
-    .funcInit: resd 1 ;void* this function should be called at first!
+    .funcInit: resd 1 ;void* this function should be called first!
+    .funcDestroy: resd 1 ;void* this function should be called last
     .type: resb 1 ;byte enum
     .surface: resd 1 ;SDL_Surface*
   endstruc
   
+initGlobals:
+  SDL_LoadBMP number1
+  mov [surfNum1], eax
+  SDL_LoadBMP number2
+  mov [surfNum2], eax
+  SDL_LoadBMP number3
+  mov [surfNum3], eax
+  SDL_LoadBMP number4
+  mov DWORD [surfNum4], eax
+  SDL_LoadBMP number5
+  mov DWORD [surfNum5], eax
+  SDL_LoadBMP number6
+  mov DWORD [surfNum6], eax
+  SDL_LoadBMP number7
+  mov DWORD [surfNum7], eax
+  SDL_LoadBMP number8
+  mov DWORD [surfNum8], eax
+  SDL_LoadBMP number9
+  mov DWORD [surfNum9], eax
+  ret
+  
+destroyGlobals:
+  call SDL_FreeSurface, [surfNum1]
+  call SDL_FreeSurface, [surfNum2]
+  call SDL_FreeSurface, [surfNum3]
+  call SDL_FreeSurface, [surfNum4]
+  call SDL_FreeSurface, [surfNum5]
+  call SDL_FreeSurface, [surfNum6]
+  call SDL_FreeSurface, [surfNum7]
+  call SDL_FreeSurface, [surfNum8]
+  call SDL_FreeSurface, [surfNum9]
+  ret
+  
+initCounter1:
+  ret
+
+initCounter2:
+  ret
   
 initRocket1:	;initRocket()
   SDL_LoadBMP imgrocket
   mov DWORD [rocket1 + object.surface], eax
    
   mov DWORD [rocket1 + object.funcUpdate], updateRocket1
+  
+  mov DWORD [rocket1 + object.funcDestroy], destroyRocket1
   
   ret  
   
@@ -28,6 +69,8 @@ initRocket2:	;initRocket()
   
   mov DWORD [rocket2 + object.funcUpdate], updateRocket2
   
+  mov DWORD [rocket2 + object.funcDestroy], destroyRocket2
+  
   ret
 
 initBall:
@@ -36,7 +79,21 @@ initBall:
   
   mov DWORD [ball + object.funcUpdate], updateBall
   
+  mov DWORD [rocket2 + object.funcDestroy], destroyBall
+  
   ret
+  
+destroyRocket1:
+  call SDL_FreeSurface, [rocket1 + object.surface]
+  ret
+  
+destroyRocket2:
+  call SDL_FreeSurface, [rocket2 + object.surface]
+  ret  
+  
+destroyBall:
+  call SDL_FreeSurface, [ball + object.surface]
+  ret  
   
 updateRocket1:
   mov eax, [rocket1 + object.pos + SDL_Rect.x]

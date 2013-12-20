@@ -4,19 +4,59 @@ bits 32
 %include 'lib/SDL.inc'
 %include 'engine/engine.inc'
 
-  global main
+  global main ;main function
   
 [SECTION .data]
- string initError, "SDL", 10
  string windowTitle, "ASM SDL"
  ;LOGs
- string log, "SDL in NASM", 10, "v1.0.0", 10
- ;SDL config
- string renderDriver, "SDL_RENDER_DRIVER"
- string driver, "software"
+ string log, "SDL in NASM", 10
  string quitText, "Exiting", 10
+ ;Images
  string imgrocket, "img/rocket.bmp"
  string imgball, "img/ball.bmp"
+ ;Number Load strings
+ string number1, "img/one.bmp"
+ string number2, "img/two.bmp"
+ string number3, "img/three.bmp"
+ string number4, "img/four.bmp"
+ string number5, "img/five.bmp"
+ string number6, "img/six.bmp"
+ string number7, "img/seven.bmp"
+ string number8, "img/eight.bmp"
+ string number9, "img/nine.bmp"
+
+ ;This is not pretty, consider making it more pretty
+  surfNum1: dd 0
+  surfNum2: dd 0
+  surfNum3: dd 0
+  surfNum4: dd 0
+  surfNum5: dd 0
+  surfNum6: dd 0
+  surfNum7: dd 0 
+  surfNum8: dd 0
+  surfNum9: dd 0
+
+counter1:
+  istruc object
+    at object.pos + SDL_Rect.x, dw 50
+    at object.pos + SDL_Rect.y, dw 0
+    at object.pos + SDL_Rect.w, dw 20
+    at object.pos + SDL_Rect.h, dw 30
+    at object.velX, dd 0
+    at object.velY, dd 0
+    at object.type, db 3
+  iend
+  
+counter2:
+  istruc object
+    at object.pos + SDL_Rect.x, dw 550
+    at object.pos + SDL_Rect.y, dw 0
+    at object.pos + SDL_Rect.w, dw 20
+    at object.pos + SDL_Rect.h, dw 30
+    at object.velX, dd 0
+    at object.velY, dd 0
+    at object.type, db 3
+  iend
  
 rocket1:
   istruc object
@@ -89,10 +129,16 @@ main:
    mov DWORD [rocket1 + object.funcInit], initRocket1
    mov DWORD [rocket2 + object.funcInit], initRocket2
    mov DWORD [ball + object.funcInit], initBall
+   mov DWORD [counter1 + object.funcInit], initCounter1
+   mov DWORD [counter2 + object.funcInit], initCounter2
    
+   
+   call initGlobals
    call [rocket1 + object.funcInit]
    call [rocket2 + object.funcInit]
    call [ball + object.funcInit]
+   call [counter1 + object.funcInit]
+   call [counter2 + object.funcInit]
    
   ;jmp _quitLoop
 _mainLoop:
@@ -121,6 +167,12 @@ _update:
 
   jmp _mainLoop
 _quitLoop:
+  ;----------------DESTROY OBJECT-------------
+  call [rocket1 + object.funcDestroy]
+  call [rocket2 + object.funcDestroy]
+  call [ball + object.funcDestroy]
+  call destroyGlobals
+  
   call printf, quitText
   
   call SDL_Quit
