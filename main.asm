@@ -18,11 +18,6 @@ bits 32
  string imgrocket, "img/rocket.bmp"
  string imgball, "img/ball.bmp"
  
- presedS db 0
- presedW db 0
- presedUp db 0
- presedDown db 0
- 
 rocket1:
   istruc object
     at object.pos + SDL_Rect.x, dw 10
@@ -102,6 +97,10 @@ main:
   ;jmp _quitLoop
 _mainLoop:
   call checkKey
+
+  call collisionDetection
+  
+
 
   
 _update:

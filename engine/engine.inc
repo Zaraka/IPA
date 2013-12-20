@@ -150,4 +150,37 @@ _action:
 _endCheckUpdate:
   ret
 
+collisionDetection:
+  mov bx, [ball + object.pos + SDL_Rect.x]
+  add bx, 16
+  cmp bx, [rocket2 + object.pos + SDL_Rect.x]
+  jb _xIsOnrocket2
+  mov bx, [rocket2 + object.pos + SDL_Rect.y]
+  sub bx, 16
+  cmp bx, [ball + object.pos + SDL_Rect.y]
+  ja _xIsOnrocket2
+  mov bx, [rocket2 + object.pos + SDL_Rect.y]
+  add bx, 48
+  cmp bx, [ball + object.pos + SDL_Rect.y]
+  jb _xIsOnrocket2    
+  mov [ball + object.velX], DWORD -3
+_xIsOnrocket2:
+  
+  mov bx, [ball + object.pos + SDL_Rect.x]
+  sub bx, 16
+  cmp bx, [rocket1 + object.pos + SDL_Rect.x]
+  ja _xIsOnrocket1
+  mov bx, [rocket1 + object.pos + SDL_Rect.y]
+  sub bx, 16
+  cmp bx, [ball + object.pos + SDL_Rect.y]
+  ja _xIsOnrocket1
+  mov bx, [rocket1 + object.pos + SDL_Rect.y]
+  add bx, 48
+  cmp bx, [ball + object.pos + SDL_Rect.y]
+  jb _xIsOnrocket1  
+  mov [ball + object.velX], DWORD 3
+_xIsOnrocket1: 
+
+  ret
+  
 %endif
