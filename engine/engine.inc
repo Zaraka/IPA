@@ -1,6 +1,12 @@
 %ifndef ENGINE_INC
 %define ENGINE_INC
 
+;ENUM_OBJECT_TYPE
+  OBJECT_UNKNOWN equ 0
+  OBJECT_ROCKET equ 1
+  OBJECT_BALL equ 2
+  OBJECT_COUNTER equ 3
+
   ;to store all game objects
   struc object
     .pos: resb SDL_Rect_size
@@ -12,15 +18,23 @@
     .funcDestroy: resd 1 ;void* this function should be called last
     .type: resb 1 ;byte enum
     .surface: resd 1 ;SDL_Surface*
+    .data: resd 1 ;void*
+  endstruc
+  
+  struc score
+    .player1: resb 1
+    .player2: resb 1
   endstruc
   
 initGlobals:
+  SDL_LoadBMP number0
+  mov DWORD [surfNum0], eax
   SDL_LoadBMP number1
-  mov [surfNum1], eax
+  mov DWORD [surfNum1], eax
   SDL_LoadBMP number2
-  mov [surfNum2], eax
+  mov DWORD [surfNum2], eax
   SDL_LoadBMP number3
-  mov [surfNum3], eax
+  mov DWORD [surfNum3], eax
   SDL_LoadBMP number4
   mov DWORD [surfNum4], eax
   SDL_LoadBMP number5
@@ -36,6 +50,7 @@ initGlobals:
   ret
   
 destroyGlobals:
+  call SDL_FreeSurface, [surfNum0]
   call SDL_FreeSurface, [surfNum1]
   call SDL_FreeSurface, [surfNum2]
   call SDL_FreeSurface, [surfNum3]
@@ -48,9 +63,13 @@ destroyGlobals:
   ret
   
 initCounter1:
+  mov eax, [surfNum0]
+  mov DWORD [counter1 + object.surface], eax
   ret
 
 initCounter2:
+  mov eax, [surfNum0]
+  mov DWORD [counter2 + object.surface], eax
   ret
   
 initRocket1:	;initRocket()

@@ -15,6 +15,7 @@ bits 32
  string imgrocket, "img/rocket.bmp"
  string imgball, "img/ball.bmp"
  ;Number Load strings
+ string number0, "img/zero.bmp"
  string number1, "img/one.bmp"
  string number2, "img/two.bmp"
  string number3, "img/three.bmp"
@@ -28,6 +29,7 @@ bits 32
   string floatString, " %f ", 10
  
  ;This is not pretty, consider making it more pretty
+  surfNum0: dd 0
   surfNum1: dd 0
   surfNum2: dd 0
   surfNum3: dd 0
@@ -37,6 +39,12 @@ bits 32
   surfNum7: dd 0 
   surfNum8: dd 0
   surfNum9: dd 0
+  
+scoreG:
+  istruc score
+    at score.player1, db 0
+    at score.player2, db 0
+  iend
 
 counter1:
   istruc object
@@ -46,7 +54,8 @@ counter1:
     at object.pos + SDL_Rect.h, dw 30
     at object.velX, dd 0
     at object.velY, dd 0
-    at object.type, db 3
+    at object.type, db OBJECT_COUNTER
+    at object.data, dd scoreG
   iend
   
 counter2:
@@ -57,7 +66,8 @@ counter2:
     at object.pos + SDL_Rect.h, dw 30
     at object.velX, dd 0
     at object.velY, dd 0
-    at object.type, db 3
+    at object.type, db OBJECT_COUNTER
+    at object.data, dd scoreG
   iend
  
 rocket1:
@@ -68,7 +78,7 @@ rocket1:
     at object.pos + SDL_Rect.h, dw 48
     at object.velX, dd 0
     at object.velY, dd 0
-    at object.type, db 1
+    at object.type, db OBJECT_ROCKET
   iend
 
 rocket2:
@@ -79,7 +89,7 @@ rocket2:
     at object.pos + SDL_Rect.h, dw 48
     at object.velX, dd 0
     at object.velY, dd 0
-    at object.type, db 1
+    at object.type, db OBJECT_ROCKET
   iend 
   
 ball:
@@ -89,8 +99,8 @@ ball:
     at object.pos + SDL_Rect.w, dw 16
     at object.pos + SDL_Rect.h, dw 16
     at object.velX, dd 3
-    at object.velY, dd 1
-    at object.type, db 2
+    at object.velY, dd -1
+    at object.type, db OBJECT_BALL
   iend 
    
 event:
@@ -162,11 +172,18 @@ _update:
   
   call SDL_FillRect, [hScreen], 0, 0
   
+  ;TODO move this to draw functions
   call SDL_UpperBlit, [rocket1 + object.surface], 0, [hScreen], rocket1 + object.pos
   SDL_Error
   call SDL_UpperBlit, [rocket2 + object.surface], 0, [hScreen], rocket2 + object.pos
   SDL_Error
   call SDL_UpperBlit, [ball + object.surface], 0, [hScreen], ball + object.pos
+  SDL_Error  
+  call SDL_UpperBlit, [ball + object.surface], 0, [hScreen], ball + object.pos
+  SDL_Error  
+  call SDL_UpperBlit, [counter1 + object.surface], 0, [hScreen], counter1 + object.pos
+  SDL_Error  
+  call SDL_UpperBlit, [counter2 + object.surface], 0, [hScreen], counter2 + object.pos
   SDL_Error  
   
   call SDL_Delay, 16
