@@ -4,7 +4,7 @@ initBall:
   
   mov DWORD [ball + object.funcUpdate], updateBall
   
-  mov DWORD [rocket2 + object.funcDestroy], destroyBall
+  mov DWORD [ball + object.funcDestroy], destroyBall
   
   ret
     

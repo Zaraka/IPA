@@ -191,14 +191,16 @@ _update:
 
   jmp _mainLoop
 _quitLoop:  
-  
+  call printf, quitText
   ;----------------DESTROY OBJECT-------------
   call [rocket1 + object.funcDestroy]
   call [rocket2 + object.funcDestroy]
   call [ball + object.funcDestroy]
   call destroyGlobals
   
-  call SDL_Quit
+  call printf, quitText
+  
+  scall SDL_Quit
   
   call printf, quitText
   
