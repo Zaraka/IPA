@@ -188,22 +188,22 @@ checkKey:
   
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_DOWN
   jne _presedNextUp
-  mov [rocket2 + object.velY], dword 5 
+  mov [rocket2 + object.velY], dword 4 
 
 _presedNextUp:  
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_UP
   jne _presedNextDown
-  mov [rocket2 + object.velY], dword -5 
+  mov [rocket2 + object.velY], dword -4 
 
 _presedNextDown:  
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_s
   jne _presedNextW 
-  mov [rocket1 + object.velY], dword 5 
+  mov [rocket1 + object.velY], dword 4 
 
 _presedNextW:  
   cmp word [event + SDL_Event.key + SDL_KeyboardEvent.keysym + SDL_keysym.sym], word SDLK_w
   jne _NoKeyDown
-  mov [rocket1 + object.velY], dword -5 
+  mov [rocket1 + object.velY], dword -4 
   
   jmp _action
 _NoKeyDown:  
@@ -245,8 +245,20 @@ collisionDetection:
   mov bx, [rocket2 + object.pos + SDL_Rect.y]
   add bx, 48
   cmp bx, [ball + object.pos + SDL_Rect.y]
-  jb _xIsOnrocket2    
-  mov [ball + object.velX], DWORD -3
+  jb _xIsOnrocket2
+  
+  mov ecx, 0
+  sub ecx, [ball + object.velX]
+  mov [ball + object.velX], ecx
+  
+  mov bx, [rocket2 + object.pos + SDL_Rect.y]
+  add bx, 16
+  cmp bx, [ball + object.pos + SDL_Rect.y]
+  ja _lessRocket2
+  mov [ball + object.velY], DWORD 1
+  jmp _xIsOnrocket2
+_lessRocket2:
+  mov [ball + object.velY], DWORD -1
 _xIsOnrocket2:
   
   mov bx, [ball + object.pos + SDL_Rect.x]
@@ -261,7 +273,19 @@ _xIsOnrocket2:
   add bx, 48
   cmp bx, [ball + object.pos + SDL_Rect.y]
   jb _xIsOnrocket1  
-  mov [ball + object.velX], DWORD 3
+  
+  mov ecx, 0
+  sub ecx, [ball + object.velX]
+  mov [ball + object.velX], ecx
+  
+  mov bx, [rocket1 + object.pos + SDL_Rect.y]
+  add bx, 16
+  cmp bx, [ball + object.pos + SDL_Rect.y]
+  ja _lessRocket1
+  mov [ball + object.velY], DWORD 1
+  jmp _xIsOnrocket1
+_lessRocket1:
+  mov [ball + object.velY], DWORD -1
 _xIsOnrocket1: 
 
   mov bx, [ball + object.pos + SDL_Rect.y]
@@ -270,6 +294,13 @@ _xIsOnrocket1:
   mov ebx, 0
   sub ebx, [ball + object.velY]
   mov [ball + object.velY], ebx
+  mov edx, 0
+  cmp edx, [ball + object.velX]
+  jg _ballNoHitDownF
+  add [ball + object.velX], DWORD 1
+  jmp _ballNoHitTop
+_ballNoHitDownF: 
+  sub [ball + object.velX], DWORD 1  
 _ballNoHitDown: 
 
   mov bx, [ball + object.pos + SDL_Rect.y]
@@ -278,7 +309,15 @@ _ballNoHitDown:
   mov ebx, 0
   sub ebx, [ball + object.velY]
   mov [ball + object.velY], ebx
+  mov edx, 0
+  cmp edx, [ball + object.velX]
+  jl _ballNoHitTopF
+  add [ball + object.velX], DWORD 1
+  jmp _ballNoHitTop
+_ballNoHitTopF: 
+  sub [ball + object.velX], DWORD 1
 _ballNoHitTop: 
+
 
   ret
   

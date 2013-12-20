@@ -26,7 +26,7 @@ bits 32
  string number8, "img/eight.bmp"
  string number9, "img/nine.bmp"
   
-  string floatString, " %f ", 10
+  string intString, " %d ", 10
  
  ;This is not pretty, consider making it more pretty
   surfNum0: dd 0
