@@ -164,7 +164,7 @@ _mainLoop:
   jmp checkKey
 _endCheckUpdate:
 
-  call collisionDetection
+
 
 _update:
   call [rocket1 + object.funcUpdate]

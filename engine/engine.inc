@@ -155,6 +155,8 @@ _endUpdateRocket2Next:
   
 updateBall:
 
+  call collisionDetection
+
   mov eax, [ball + object.pos + SDL_Rect.x]
   add eax, [ball + object.velX]
   mov [ball + object.pos + SDL_Rect.x], eax
@@ -309,6 +311,35 @@ _ballNoHitTopF:
   sub [ball + object.velX], DWORD 1
 _ballNoHitTop: 
 
+  mov bx, [ball + object.pos + SDL_Rect.x]
+  cmp bx, 0
+  ja _ballNoHitLeft
+  
+  add [counter2 + object.data + score.player2], byte 1
+  
+  mov [ball + object.pos + SDL_Rect.x], word 312
+  mov [ball + object.pos + SDL_Rect.y], word 216
+  mov [ball + object.pos + SDL_Rect.w], word 16
+  mov [ball + object.pos + SDL_Rect.h], word 16  
+  mov [ball + object.velX], dword 3
+  mov [ball + object.velY], dword -1  
+  
+_ballNoHitLeft: 
+
+  mov bx, [ball + object.pos + SDL_Rect.x]
+  cmp bx, 640
+  jb _ballNoHitRight
+  
+  add [counter1 + object.data + score.player1], byte 1
+  
+  mov [ball + object.pos + SDL_Rect.x], word 312
+  mov [ball + object.pos + SDL_Rect.y], word 216
+  mov [ball + object.pos + SDL_Rect.w], word 16
+  mov [ball + object.pos + SDL_Rect.h], word 16  
+  mov [ball + object.velX], dword -3
+  mov [ball + object.velY], dword -1  
+  
+_ballNoHitRight: 
 
   ret
   
