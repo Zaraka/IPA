@@ -1,0 +1,7 @@
+;SDL_thread
+
+extern SDL_CreateThread
+extern SDL_ThreadID
+extern SDL_GetThreadID
+extern SDL_WaitThread
+extern SDL_KillThread
