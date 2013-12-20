@@ -19,6 +19,10 @@
                 float: left;
                 width: 300px;
             }
+            
+            ul {
+                list-style: none;
+            }
         </style>
         <link rel="stylesheet" href="styles/default.css">
         <script src="highlight.pack.js"></script>
@@ -74,7 +78,7 @@
                     Z tohoto důvodu Makefile bude vypadat velice jednoduše a defacto
                     bude obsahovat jeden příkaz pro nasm a jeden pro gcc.
                 </p>
-                <pre><code>
+                <pre><code class="Makefile">
 CC=gcc
 CFLAGS=-m32 
 CLIBS=-lc -lSDL
@@ -155,7 +159,7 @@ clean:
                     z paměti RAM do paměti grafické karty.
                 </p>
                 <b>Definice struktury SDL_Surface</b>
-                <pre><code>
+                <pre><code class="c">
 typedef struct SDL_Surface {
 	Uint32 flags;				/**< Read-only */
 	SDL_PixelFormat *format;		/**< Read-only */
@@ -292,7 +296,7 @@ typedef struct SDL_Surface {
                     a funkce Destroy se zavolá při ukončení programu.
                 </p>
                 <b>Definice struktury object</b>
-                <pre><code>
+                <pre><code class="avrasm">
   struc object
     .pos: resb SDL_Rect_size
     .velX: resd 1 
